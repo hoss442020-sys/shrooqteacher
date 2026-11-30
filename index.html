@@ -956,6 +956,8 @@ small.yr{display:block;font-weight:700;opacity:.9}
 .xbox{display:inline-grid;grid-template-rows:7mm 6mm;width:16mm;border:1.4px solid #000;border-radius:1mm;text-align:center}
 .xbox i{display:block;border-bottom:1.2px solid #000}.xbox em{font-style:normal;font-weight:800;font-size:10pt;line-height:6mm}
 .paper .xtitle{text-align:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:12.5pt;text-decoration:underline;text-underline-offset:1.4mm;margin:1mm 0 3mm;color:#000}
+.irate.pending .irl::after{content:" ⏳ يُحفظ…";font-size:11px;font-weight:600;color:var(--muted)}
+.irate.saving{opacity:1;pointer-events:auto}
 </style>
 <script>
 /* ====== الإعداد ======
@@ -1460,6 +1462,7 @@ function clearLogin(){TOKEN=null;try{localStorage.removeItem(TOKEN_KEY)}catch(e)
 async function sync(force){
   if(!TOKEN||!SESSION)return;if(!force&&(Date.now()-LAST_SYNC<60000))return;
   if(document.querySelector(".modal")||location.hash.startsWith("#doc-")||location.hash.startsWith("#eval-"))return;
+  if(typeof ratesPending==="function"&&ratesPending())return;
   try{const r=await api("bootstrap",{},{quiet:true});setSnapshot(r);render()}catch(e){}
 }
 setInterval(()=>{if(document.visibilityState==="visible")sync()},30000);
@@ -1897,17 +1900,33 @@ function rateBar(t,it,admin){
   return `<div class="irate${v!==undefined?" set":""}" data-rk="${it.k}"><span class="irl">⭐ تقييم البند${sg!==null&&!lock?` <small class="sg" title="مقترح بحسب اكتمال الشواهد">مقترح: ${sg}</small>`:""}</span>
     <div class="irb" role="radiogroup" aria-label="تقييم ${esc(it.title)}">${RATE.map(([n,l])=>`<button class="ir" data-v="${n}" role="radio" aria-checked="${v===n}" ${lock?"disabled":""} title="${l}"><b>${n}</b><small>${l}</small></button>`).join("")}</div></div>`;
 }
-function bindRates(t,admin){
-  if(!admin)return;
-  root.querySelectorAll(".irate[data-rk]").forEach(box=>box.querySelectorAll(".ir").forEach(b=>b.onclick=async()=>{
-    const k=box.dataset.rk,v=+b.dataset.v,ev=evalOf(t.id);if(ev?.scores?.[k]===v)return;
-    if(ev?.status==="approved"&&!confirm("هذا التقييم معتمد. تعديل أي بند يعيده إلى مسودة ويلزم اعتماده من جديد. متابعة؟"))return;
-    box.querySelectorAll(".ir").forEach(x=>x.setAttribute("aria-checked",x===b));box.classList.add("saving");
-    try{await api("eval.save",{teacher:t.id,term,scores:{...(ev?.scores||{}),[k]:v},notes:ev?.notes||{}},{quiet:true});
-      box.classList.remove("saving");box.classList.add("set");refreshStrip(t);updateSummary(t,true);toast(`✓ حُفظ التقييم: ${v} — ${(RATE.find(r=>r[0]===v)||[,""])[1]}`)}
-    catch(e){box.classList.remove("saving");toast("⚠️ "+e.message);box.querySelectorAll(".ir").forEach(x=>x.setAttribute("aria-checked",+x.dataset.v===ev?.scores?.[k]))}
-  }));
+/* ratings are applied locally at once, then saved to the server in order (one request at a time per person) */
+let RATE_T=null;const RQ={want:{},ver:{},sent:{},busy:false};
+const ratesPending=()=>RQ.busy||Object.keys(RQ.want).length>0;
+function bindRates(t,admin){RATE_T=admin?t:null}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".irate[data-rk] .ir");if(!b||b.disabled||!RATE_T)return;
+  const t=RATE_T,box=b.closest(".irate"),k=box.dataset.rk,v=+b.dataset.v;
+  let ev=evalOf(t.id);if(ev?.scores?.[k]===v)return;
+  if(ev?.status==="approved"&&!confirm("هذا التقييم معتمد. تعديل أي بند يعيده إلى مسودة ويلزم اعتماده من جديد. متابعة؟"))return;
+  if(!ev){ev={id:t.id+"-"+term,teacher:t.id,term,scores:{},notes:{},status:"draft"};DB.evals.push(ev)}
+  ev.scores={...(ev.scores||{}),[k]:v};if(ev.status==="approved")ev.status="draft";
+  box.querySelectorAll(".ir").forEach(x=>x.setAttribute("aria-checked",x===b));box.classList.add("set","pending");
+  refreshStrip(t);updateSummary(t,true);
+  const key=t.id+"-"+term;RQ.want[key]={tid:t.id,term,scores:{...ev.scores},notes:ev.notes||{}};RQ.ver[key]=(RQ.ver[key]||0)+1;flushRates();
+});
+async function flushRates(){
+  if(RQ.busy)return;const key=Object.keys(RQ.want)[0];if(!key){document.querySelectorAll(".irate.pending").forEach(x=>x.classList.remove("pending"));return}
+  const w=RQ.want[key],ver=RQ.ver[key];RQ.busy=true;
+  try{await api("eval.save",{teacher:w.tid,term:w.term,scores:w.scores,notes:w.notes},{quiet:true});
+    if(RQ.ver[key]===ver){delete RQ.want[key];toast("✓ حُفظ التقييم")}
+    else{const ev=DB.evals.find(x=>x.id===key);if(ev){ev.scores={...RQ.want[key].scores};ev.status="draft"}}}
+  catch(e){delete RQ.want[key];toast("⚠️ لم يُحفظ التقييم: "+e.message);RQ.busy=false;await sync(true);return}
+  RQ.busy=false;
+  if(RATE_T&&!Object.keys(RQ.want).length){document.querySelectorAll(".irate.pending").forEach(x=>x.classList.remove("pending"));refreshStrip(RATE_T)}
+  flushRates();
 }
+window.addEventListener("beforeunload",e=>{if(ratesPending()){e.preventDefault();e.returnValue=""}});
 function evStrip(t){
   const ev=evalOf(t.id),sc=ev?.scores||{},n=ALL_ITEMS.filter(it=>sc[it.k]!==undefined).length,fake={scores:sc},tot=totalScore(fake);
   const st=!ev?'<span class="stchip st-draft">لم يبدأ التقييم</span>':ev.status==="approved"?`<span class="stchip st-ok">✓ معتمد · ${esc(ev.approvedBy||"")}</span>`:'<span class="stchip st-pend">مسودة</span>';
