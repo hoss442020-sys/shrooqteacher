@@ -997,6 +997,9 @@ small.yr{display:block;font-weight:700;opacity:.9}
 .ullist .uli{font-size:22px}.ullist .ulm{flex:1;min-width:180px;display:grid}.ullist .ulm a{font-size:12.5px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .audchip{font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--surface-2);border:1px solid var(--line)}
 .audchip.aud-teacher{color:#2F5E1E}.audchip.aud-admin{color:#0F3D3A}
+.boot.fatal h2{margin:8px 0 4px;font-family:"Noto Kufi Arabic",sans-serif;color:var(--ink)}
+.boot .fd{max-width:620px;background:#FFF4F2;border:1px solid #F1C4BC;color:#8A1F11;border-radius:12px;padding:10px 14px;font-size:13px;word-break:break-word}
+.boot .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 </style>
 <script>
 /* ====== الإعداد ======
@@ -3316,12 +3319,29 @@ function render(){
   if(acc.must&&!document.querySelector(".modal"))changePassword(true);
   if(h!==current)window.scrollTo(0,0);current=location.hash.slice(1);
 }
-window.addEventListener("hashchange",render);
+window.addEventListener("hashchange",()=>render());
+/* never leave the person on the loading screen: show what went wrong and a way out */
+function showFatal(title,detail){
+  root.innerHTML=`<div class="boot fatal"><img src="${LOGO}" alt=""><h2>${title}</h2>${detail?`<p class="fd" dir="auto">${esc(detail)}</p>`:""}
+    <div class="acts"><button class="btn" id="fRetry">🔄 إعادة المحاولة</button><button class="btn ghost" id="fOut">تسجيل الخروج والدخول من جديد</button></div>
+    <p class="hintx">إذا تكرر ذلك، أرسل صورة هذه الشاشة لمسؤول المنصة.</p></div>`;
+  document.getElementById("fRetry").onclick=()=>location.reload();
+  document.getElementById("fOut").onclick=()=>{clearLogin();location.hash="";location.reload()};
+}
+const _render=render;
+render=function(){try{_render()}catch(e){console.error(e);showFatal("تعذّر فتح هذه الصفحة",(e&&e.message)||String(e))}};
 async function boot(){
   if(!TOKEN){render();return}
-  root.innerHTML=`<div class="boot"><img src="${LOGO}" alt=""><p>جارٍ تحميل البوابة…</p></div>`;
-  try{const r=await api("bootstrap",{},{quiet:true});setSnapshot(r)}catch(e){clearLogin()}
-  render();
+  root.innerHTML=`<div class="boot"><img src="${LOGO}" alt=""><p>جارٍ تحميل البوابة…</p><div id="bootSlow" hidden><p class="hintx">التحميل يستغرق وقتًا أطول من المعتاد…</p>
+    <div class="acts"><button class="btn ghost sm" onclick="location.reload()">🔄 إعادة المحاولة</button><button class="btn ghost sm" id="bootOut">تسجيل الخروج</button></div></div></div>`;
+  document.getElementById("bootOut").onclick=()=>{clearLogin();location.reload()};
+  const slow=setTimeout(()=>{const e=document.getElementById("bootSlow");if(e)e.hidden=false},10000);
+  let r;
+  try{r=await Promise.race([api("bootstrap",{},{quiet:true}),new Promise((_,rej)=>setTimeout(()=>rej({timeout:true}),60000))])}
+  catch(e){clearTimeout(slow);
+    if(e&&e.timeout){showFatal("تعذّر الوصول إلى خادم المنصة","لم يستجب الخادم خلال دقيقة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.");return}
+    clearLogin();render();return}
+  clearTimeout(slow);setSnapshot(r);render();
 }
 boot();
 
