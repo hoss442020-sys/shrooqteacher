@@ -1201,7 +1201,7 @@ var CORE = (function(){
   var DEFAULT_PASS="123456";
   var EV_SLOTS={cv:["a"],qual:["a"],idc:["a"],lic:["a"],growth:["a"],plan:["a","b","c"],strat:["a","b","c"],follow:["a","b"],sheets:["a","b","c"],plc:["a","b"],
     assess:["a","b"],results:["a","b"],classify:["a","b"],remedial:["a","b"],enrich:["a","b"],achv:["a","b"],init:["a","b"],act:["a","b"],comm:["a"],parents:["a"],adminrec:["a"]};
-  var SHARED={cv:1,qual:1,idc:1,lic:1};
+  var SHARED={};
   var DOMAINS=[["cv","qual","idc","lic","growth"],["plan","strat","follow","sheets","plc"],["assess","results","classify","remedial","enrich"],["achv","init","act","comm","parents"],["att","duty","dress","conduct","loyal"]];
   /* slots that also accept PowerPoint files (العروض التقديمية) */
   var PPT_SLOTS={sheets:"c"};var PPT_RE=/^application\/(vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.presentationml\.presentation)$/;
@@ -1230,7 +1230,7 @@ var CORE = (function(){
   var REMOVED=[100641];
   var OWNER={name:"السعودي البدري",title:"وكيل الشؤون التعليمية",email:"s.badri@ibnroshd.edu.sa"};
   var PRINCIPAL={name:"عبدالرحمن صالح علي الجبالي",title:"مدير المدرسة",email:"a.jebaly@ibnroshd.edu.sa"};
-  var SCHEMA=4;
+  var SCHEMA=5;
   var CHARTER_TXT="ميثاق أخلاقيات مهنة التعليم الصادر عن وزارة التعليم، يلتزم به جميع منسوبي المدرسة. اطّلع على الوثيقة المرفقة من إدارة المدرسة.";
 
   /* --- SHA-256 (pure JS, same result everywhere) --- */
@@ -1303,6 +1303,7 @@ var CORE = (function(){
       if(a.role==="owner"){a.name=OWNER.name;a.title=OWNER.title}
       if(a.id==="principal"){a.perms=a.perms||{};["teachers","dashboard","tests","approve","visits","reports","perform"].forEach(function(p){a.perms[p]=true})}
       db.put("staff",a)})}
+    if((+s.schema||1)<5){db.all("file").forEach(function(f){if(f.teacher&&f.item!=="img"&&+f.term===0){f.term=1;db.put("file",f)}})}
     s.schema=SCHEMA;if(!s.maxKB)s.maxKB=15;db.put("kv",s);
   }
   /* --- sessions & permissions --- */
@@ -1614,10 +1615,10 @@ const MOE_LOGO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCA
 const P2=[["a","الفترة الأولى",1],["b","الفترة الثانية",1]];
 const T_GROUPS=[
  {title:"الملف المهني للموظف",note:"الهوية المهنية والنمو",items:[
-  {k:"cv",title:"البيانات والسيرة الذاتية",desc:"بيانات محدثة وسيرة ذاتية واضحة.",shared:1,slots:[["a","السيرة الذاتية",1]]},
-  {k:"qual",title:"المؤهلات الدراسية",desc:"صور المؤهلات بصيغة PDF أو JPG.",shared:1,slots:[["a","المؤهل الدراسي",1]]},
-  {k:"idc",title:"الهوية أو الإقامة",desc:"صورة واضحة بصيغة JPG للهوية أو الإقامة أو جواز السفر.",shared:1,slots:[["a","صورة الهوية",1]]},
-  {k:"lic",title:"الرخصة المهنية",desc:"صورة الشهادة أو شاهد اجتياز الاختبارات.",shared:1,slots:[["a","شهادة الرخصة",1]]},
+  {k:"cv",title:"البيانات والسيرة الذاتية",desc:"بيانات محدثة وسيرة ذاتية واضحة.",slots:[["a","السيرة الذاتية",1]]},
+  {k:"qual",title:"المؤهلات الدراسية",desc:"صور المؤهلات بصيغة PDF أو JPG.",slots:[["a","المؤهل الدراسي",1]]},
+  {k:"idc",title:"الهوية أو الإقامة",desc:"صورة واضحة بصيغة JPG للهوية أو الإقامة أو جواز السفر.",slots:[["a","صورة الهوية",1]]},
+  {k:"lic",title:"الرخصة المهنية",desc:"صورة الشهادة أو شاهد اجتياز الاختبارات.",slots:[["a","شهادة الرخصة",1]]},
   {k:"growth",title:"النمو المهني والدورات المعتمدة",desc:"شهادات حضور الورش أو الدورات المعتمدة مرتبة حسب التاريخ في ملف PDF، ثلاث شهادات على الأقل في الفصل.",slots:[["a","شهادات الدورات المعتمدة",3]]}
  ]},
  {title:"التخطيط للتدريس والتعلم",note:"ما يحدث داخل الصف",items:[
@@ -1791,7 +1792,7 @@ const itemTarget=it=>it.slots.reduce((a,s)=>a+s[2],0);
 const itemDone=(tid,it,tm=term)=>itemUnits(tid,it,tm)>=itemTarget(it);
 const termPct=(tid,tm=term)=>{const P=profOf(tid);return Math.round(P.items.reduce((a,it)=>a+itemUnits(tid,it,tm),0)/P.target*100)};
 const itemsDone=(tid,tm=term)=>profOf(tid).items.filter(it=>itemDone(tid,it,tm)).length;
-const evFiles=(tid,tm=term)=>DB.files.filter(f=>f.teacher===tid&&f.item!=="img"&&(f.term===tm||f.term===0));
+const evFiles=(tid,tm=term)=>DB.files.filter(f=>f.teacher===tid&&f.item!=="img"&&f.term===tm);
 const groupPct=(tid,gi,tm=term)=>{const its=profOf(tid).groups[gi].items;const u=its.reduce((a,it)=>a+itemUnits(tid,it,tm),0),t=its.reduce((a,it)=>a+itemTarget(it),0);return Math.round(u/t*100)};
 const TERM_NAMES={1:"الفصل الدراسي الأول",2:"الفصل الدراسي الثاني"};
 /* evaluation scores */
@@ -2284,7 +2285,7 @@ function adminTeachers(){
       <div class="stat" style="--c:var(--g1)"><div class="n" data-count="${T.filter(t=>t.active).length}">0</div><div class="l">${A?"إداري نشط":"معلم نشط"}</div></div>
       <div class="stat" style="--c:var(--g2)"><div class="n" data-count="${avg}" data-suf="٪">0</div><div class="l">متوسط اكتمال الحقائب</div></div>
       <div class="stat" style="--c:var(--g3)"><div class="n" data-count="${T.filter(t=>termPct(t.id)===100).length}">0</div><div class="l">حقيبة مكتملة</div></div>
-      <div class="stat" style="--c:var(--g4)"><div class="n" data-count="${DB.files.filter(f=>ids.has(f.teacher)&&f.item!=="img"&&(f.term===term||f.term===0)).length}">0</div><div class="l">شاهدًا مرفوعًا</div></div>
+      <div class="stat" style="--c:var(--g4)"><div class="n" data-count="${DB.files.filter(f=>ids.has(f.teacher)&&f.item!=="img"&&f.term===term).length}">0</div><div class="l">شاهدًا مرفوعًا</div></div>
     </div>
     <div class="finder"><div class="inp">${I.search}<input id="q" type="search" placeholder="ابحث بالاسم…" aria-label="البحث بالاسم" value="${esc(filter.q)}"></div></div>
     ${subjects.length>1?`<div class="chips" role="group" aria-label="تصفية حسب المادة">${subjects.map(s=>`<button class="chip" aria-pressed="${s===filter.subj}" data-subj="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
@@ -3037,7 +3038,7 @@ function reviewPage(){
 }
 function drawReview(){
   const el=document.getElementById("rlist");if(!el)return;const nq=norm(rvF.q);
-  const list=DB.files.filter(f=>f.teacher&&f.item!=="img"&&(rvF.status==="all"||(f.status||"pending")===rvF.status)&&(rvF.term==="all"||f.term===+rvF.term||f.term===0))
+  const list=DB.files.filter(f=>f.teacher&&f.item!=="img"&&(rvF.status==="all"||(f.status||"pending")===rvF.status)&&(rvF.term==="all"||f.term===+rvF.term))
     .filter(f=>{if(!nq)return true;const t=tById(f.teacher),it=itemOf(f.teacher,f.item);return norm((t?.name||"")+" "+(it?.title||"")+" "+f.name).includes(nq)}).sort((a,b)=>a.at-b.at);
   if(!list.length){el.innerHTML=`<div class="empty">${rvF.status==="pending"?"🎉 لا توجد شواهد بانتظار المراجعة.":"لا توجد شواهد مطابقة."}</div>`;return}
   const by={};list.forEach(f=>(by[f.teacher]=by[f.teacher]||[]).push(f));
