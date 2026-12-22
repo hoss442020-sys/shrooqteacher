@@ -2973,7 +2973,7 @@ function editorPage(d){
     <span class="saved" id="saved">✓ محفوظ تلقائيًا</span>
     <span id="bdstat" class="bdstat"></span>
     <label class="chk keysw"><input type="checkbox" id="keyT" ${KEYVIEW?"checked":""}> نموذج الإجابة</label>
-    <button class="btn gold" data-act="print" id="prBtn">🖨️ طباعة</button><button class="btn ghost sm" id="xwBtn" title="ملف Word قابل للتنسيق">📝 Word</button><button class="btn ghost sm" id="xpBtn" title="PDF بحد أقصى صفحتين">📄 PDF</button></div>
+    <button class="btn gold" data-act="print" id="prBtn">🖨️ طباعة</button><button class="btn ghost sm" id="xpBtn" title="PDF بحد أقصى صفحتين">📄 PDF</button></div>
   <div id="bdnote"></div>
   <div class="mtabs"><button data-mv="edit" aria-pressed="${mview==="edit"}">✏️ التحرير</button><button data-mv="prev" aria-pressed="${mview==="prev"}">👁️ المعاينة</button></div>
   <div class="bd-grid" data-view="${mview}">
@@ -3674,7 +3674,7 @@ function render(){
   EDIT=null;
   if(SESSION.type==="teacher"){setProf(acc);
     const dd=h.startsWith("doc-")&&DB.docs.find(x=>x.id===h.slice(4)&&x.teacher===acc.id);
-    if(dd){shell(editorPage(dd));bindEditor(dd);document.getElementById("xwBtn").onclick=()=>exportWord(EDIT,KEYVIEW);document.getElementById("xpBtn").onclick=()=>exportPDF(EDIT,KEYVIEW)}
+    if(dd){shell(editorPage(dd));bindEditor(dd);document.getElementById("xpBtn").onclick=()=>exportPDF(EDIT,KEYVIEW)}
     else if(h==="visits"&&!isAdm(acc)){shell(teacherVisitsPage(acc));bindTeacherVisits(acc)}
     else if(h==="exw"&&!isAdm(acc)){shell(teacherExwPage(acc));bindTeacherExw(acc)}
     else if(h==="achv"){shell(achvPage());bindAchv()}
@@ -4154,7 +4154,7 @@ async function buildDocx(d,key){
   return zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc},{name:"word/styles.xml",data:styles},{name:"word/footer1.xml",data:footer},{name:"word/_rels/document.xml.rels",data:drels},...media.map(m=>({name:"word/"+m.name,data:m.bytes}))]);
 }
 /* أزرار التصدير في المعاينة */
-function exportMenu(d,getKey){return `<span class="xbtns"><button class="btn ghost sm" data-xw>📝 Word</button><button class="btn ghost sm" data-xp>📄 PDF</button></span>`}
+function exportMenu(d,getKey){return `<span class="xbtns"><button class="btn ghost sm" data-xp>📄 PDF</button></span>`}
 function bindExport(scope,getDoc,getKey){scope.querySelector("[data-xw]")?.addEventListener("click",()=>exportWord(getDoc(),getKey()));scope.querySelector("[data-xp]")?.addEventListener("click",()=>exportPDF(getDoc(),getKey()))}
 
 /* ---------- صور مع أي سؤال أو فقرة أو خيار ---------- */
