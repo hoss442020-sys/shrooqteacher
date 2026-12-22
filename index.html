@@ -1218,6 +1218,54 @@ h2 .sub{display:inline;margin-inline-start:8px}
 .paper .opts.one{gap:.6mm 2.5mm}
 .paper .opts.one .op{min-width:0;overflow-wrap:anywhere}
 
+/* ===== أعمال الاختبارات ===== */
+.xsec{font-size:17px;margin:22px 0 10px;color:var(--ink)}
+.xbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.xcard{margin-bottom:14px}.xcard.need{border-color:var(--gold,#C9A227);box-shadow:0 0 0 2px rgba(201,162,39,.18)}
+.xch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.xch h2{margin:0;font-size:16px}
+.xprog{margin:10px 0}.xprog .bar{height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:6px}.xprog .bar i{display:block;height:100%;background:var(--green-2,#3A4D14)}
+.xacks{margin-top:12px}.xacks summary{cursor:pointer;font-weight:700;color:var(--green-2,#3A4D14)}
+.xsig{height:32px;max-width:110px;object-fit:contain;background:#fff;border-radius:4px}
+.xiq td small{display:block;color:var(--muted);font-size:12px}
+.xmine{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:2px 10px;font-size:13px}
+.tchip button{border:0;background:none;color:var(--danger);cursor:pointer;font-size:15px;line-height:1}
+.xh3{font-size:15px;margin:18px 0 8px}
+.arows{display:grid;gap:8px;margin-bottom:8px}
+.arow{display:grid;grid-template-columns:110px 120px 1fr 36px;gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface)}
+.arow input,.arow select,.asg input{width:100%;min-width:0}
+.arow .at{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.arow .at select{width:auto;max-width:220px}.arow .at .an{flex:1 1 160px}
+.asg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.asg div{display:grid;gap:6px}
+#asG{width:100%}
+.iqform p{line-height:2}.iqed input{width:100%}.iqed td:first-child{width:40px;text-align:center}
+@media (max-width:760px){.arow{grid-template-columns:1fr 1fr}.arow .at{grid-column:1/-1}.asg{grid-template-columns:1fr}}
+/* الأوراق */
+.xpaper{font-size:10pt;line-height:1.5}
+.xhd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5mm;padding-bottom:2mm;border-bottom:1.4pt solid #111;margin-bottom:3mm}
+.xhd-ar{font-weight:700;font-size:9pt;line-height:1.6}.xhd-moe img{height:17mm}.xhd-sc{text-align:left;display:flex;flex-direction:column;align-items:flex-end}.xhd-sc img{height:14mm}.xhd-sc small{font-size:7.5pt;font-weight:700}
+.xtitle{text-align:center;font-size:14pt;margin:2mm 0 3mm;text-decoration:underline;text-underline-offset:2mm}
+.xtitle.box{text-decoration:none;border:1.2pt solid #111;border-radius:2mm;padding:1.5mm;margin:4mm 25mm}
+.atab{width:100%;border-collapse:collapse;font-size:9.5pt}
+.atab th,.atab td{border:1px solid #333;padding:1mm 1.5mm;vertical-align:middle}
+.atab thead th{background:#C5E1A5;font-weight:700;text-align:center}
+.atab td.g{background:#E6F2D6;font-weight:700;font-size:12pt;text-align:center;width:18mm}
+.atab td.s{text-align:center;font-weight:700;width:20mm}
+.atab td.t{width:46mm}
+.atab td.sg{width:24mm;text-align:center}.atab td.sg img{height:8mm;max-width:22mm;object-fit:contain;display:inline-block;margin:0 .5mm}
+.atab td.rc{width:22mm;font-size:8pt;text-align:center}.atab td.rc span{display:block;color:#1E7A36;font-weight:700}
+.atab td.gd,.atab th.gdh{background:#FFF59D}.atab td.gd{vertical-align:top;font-size:9.5pt;font-weight:700;line-height:1.65}
+.atab td.gd ol{margin:0;padding-inline-start:5mm}.atab td.gd li{margin-bottom:1.5mm}
+.atab tr.hi td:not(.g):not(.gd){background:#FFF3CD;outline:1.5px solid #B07D12}
+.xsigners{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:6mm;font-size:10.5pt}.xsigners div{display:grid;gap:3mm}
+.iqbar{display:flex;justify-content:space-between;gap:4mm;border:1px solid #333;padding:1.5mm 3mm;font-size:10pt}
+.iqp{font-size:11.5pt;margin:3mm 0;line-height:1.9}.iqp .iqfill{display:inline-block;min-width:60mm;border-bottom:1px dotted #333;padding:0 2mm}
+.iqtab{width:100%;border-collapse:collapse;font-size:11pt}.iqtab th,.iqtab td{border:1px solid #333;height:8.5mm;padding:0 3mm}.iqtab th{background:#EEF1E4}.iqtab td:first-child{width:12mm;text-align:center}
+.iqwhy{min-height:24mm;border-bottom:1px dotted #333;font-size:11pt;line-height:2;white-space:pre-wrap;margin-bottom:4mm}.iqwhy .dots{display:block;height:8mm;border-bottom:1px dotted #333}
+.iqsig{width:100%;border-collapse:collapse;margin-top:4mm;font-size:11pt}.iqsig td{border:1px solid #333;padding:2mm 3mm;height:16mm;vertical-align:middle}.iqsig img{height:12mm;max-width:40mm;object-fit:contain;vertical-align:middle}
+.iqapp{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:8mm;font-size:11pt}.iqapp div{display:flex;flex-direction:column;gap:2mm;align-items:center}.iqapp img{height:13mm;max-width:45mm;object-fit:contain}.iqapp i{display:block;height:13mm}
+.stats.xstats{margin:4px 0 14px!important;position:relative;z-index:0}
+.arow .at .tchip,.arow .at select{flex:0 0 auto;max-width:100%}.tchip{white-space:nowrap}
+
 </style>
 <script>
 /* ====== الإعداد ======
@@ -1386,6 +1434,9 @@ var CORE = (function(){
       circulars:db.all("circ"),
       visits:db.all("visit").filter(function(v){return isT?(v.teacher===tid&&v.status!=="draft"):(can(u,"visits")||can(u,"teachers")||can(u,"reports"))}),
       achv:db.all("achv"),
+      assigns:db.all("assign").filter(function(a){return isT?a.status==="sent":can(u,"tests")}),
+      acks:db.all("ack").filter(function(a){return isT?a.teacher===tid:can(u,"tests")}),
+      iqrars:db.all("iqrar").filter(function(a){return isT?a.teacher===tid:can(u,"tests")}),
       social:db.get("kv","social")||{id:"social"},
       ulinks:db.all("ulink").filter(function(l){return !isT||l.aud==="all"||l.aud===((u.rec.type==="admin")?"admin":"teacher")}),
       school:db.get("kv","school")||defaultSchool(),
@@ -1588,6 +1639,7 @@ var CORE = (function(){
         db.all("doc").filter(function(d){return d.teacher===pt.id}).forEach(function(d){db.del("doc",d.id);pdel.push({k:"doc",id:d.id})});
         db.all("perf").filter(function(p){return p.teacher===pt.id}).forEach(function(p){db.del("perf",p.id);pdel.push({k:"perf",id:p.id})});
         db.all("visit").filter(function(v){return v.teacher===pt.id}).forEach(function(v){db.del("visit",v.id);pdel.push({k:"visit",id:v.id})});
+        ["ack","iqrar"].forEach(function(kk){db.all(kk).filter(function(v){return v.teacher===pt.id}).forEach(function(v){db.del(kk,v.id);pdel.push({k:kk,id:v.id})})});
         db.all("session").filter(function(x){return x.kind==="teacher"&&+x.uid===pt.id}).forEach(function(x){db.del("session",x.id)});
         db.del("teacher",pt.id);rp(ctx,"teacher",pt,false);log(ctx,u,"teacher.purge",pt.name);
         return {ok:true,put:[],del:pdel,_deleteRefs:prefs};
@@ -1625,6 +1677,50 @@ var CORE = (function(){
         if(req.remember){u.rec.sig=tsg;db.put("teacher",u.rec);vput.push({k:"teacher",v:pub(u.rec)})}
         try{if(ctx.saveVisitCopy)vg.copy=ctx.saveVisitCopy(vg,u.rec,OBS)}catch(e){}
         db.put("visit",vg);log(ctx,u,"visit.sign",vg.id);return out([{k:"visit",v:vg}].concat(vput));
+      }
+      /* أعمال الاختبارات: تكليف وضع الأسئلة */
+      case"assign.save":{need(u,"tests");var AS=req.assign||{};var asx=AS.id?db.get("assign",AS.id):null;if(AS.id&&!asx)throw E("التكليف غير موجود.");
+        if(asx&&asx.status==="sent"&&db.all("ack").some(function(k){return k.assign===asx.id}))throw E("استلم بعض المعلمين التكليف؛ لا يمكن تعديله بعد الإقرار.");
+        var asr=asx||{id:ctx.uuid(),created:now,status:"draft"};
+        asr.term=+AS.term===2?2:1;asr.title=String(AS.title||"").slice(0,200);
+        asr.rows=(Array.isArray(AS.rows)?AS.rows:[]).slice(0,80).map(function(r){r=r||{};return{g:String(r.g||"").slice(0,40),s:String(r.s||"").slice(0,60),
+          t:(Array.isArray(r.t)?r.t:[]).map(Number).filter(function(x,i,a){return a.indexOf(x)===i&&!!db.get("teacher",x)}).slice(0,6),n:String(r.n||"").slice(0,200)}}).filter(function(r){return r.g||r.s||r.t.length||r.n});
+        asr.guide=(Array.isArray(AS.guide)?AS.guide:[]).map(function(x){return String(x||"").trim().slice(0,600)}).filter(function(x){return x}).slice(0,15);
+        asr.signers=(Array.isArray(AS.signers)?AS.signers:[]).slice(0,4).map(function(x){x=x||{};return{t:String(x.t||"").slice(0,60),n:String(x.n||"").slice(0,80)}});
+        asr.by=u.rec.name;asr.at=now;db.put("assign",asr);log(ctx,u,asx?"assign.edit":"assign.add",asr.title);return out([{k:"assign",v:asr}]);
+      }
+      case"assign.send":{need(u,"tests");var asn=db.get("assign",req.id);if(!asn)throw E("التكليف غير موجود.");
+        if(req.send===false){if(db.all("ack").some(function(k){return k.assign===asn.id})&&u.rec.role!=="owner")throw E("استلم بعض المعلمين التكليف؛ إلغاء الإرسال لمسؤول المنصة فقط.");asn.status="draft";delete asn.sentAt}
+        else{if(!(asn.rows||[]).length)throw E("أضف صفوف التكليف أولًا.");asn.status="sent";asn.sentAt=now}
+        db.put("assign",asn);log(ctx,u,req.send===false?"assign.unsend":"assign.send",asn.title);return out([{k:"assign",v:asn}]);
+      }
+      case"assign.delete":{need(u,"tests");var asd=db.get("assign",req.id);if(!asd)throw E("التكليف غير موجود.");var asdl=[{k:"assign",id:asd.id}];
+        var asks=db.all("ack").filter(function(k){return k.assign===asd.id});if(asks.length&&u.rec.role!=="owner")throw E("استلم بعض المعلمين التكليف؛ حذفه لمسؤول المنصة فقط.");
+        asks.forEach(function(k){db.del("ack",k.id);asdl.push({k:"ack",id:k.id})});db.del("assign",asd.id);log(ctx,u,"assign.delete",asd.title);return out([],asdl);
+      }
+      case"assign.ack":{teacherOnly(u);var aa=db.get("assign",req.id);if(!aa||aa.status!=="sent")throw E("التكليف غير متاح.");var akid=aa.id+":"+u.rec.id;
+        if(db.get("ack",akid))throw E("أقررت باستلام هذا التكليف مسبقًا.");
+        var aks=String(req.sig||"");if(!/^data:image\/png;base64,/.test(aks)||aks.length>90000)throw E("ارسم توقيعك أولًا.");
+        var ak={id:akid,assign:aa.id,teacher:u.rec.id,name:u.rec.name,sig:aks,at:now};db.put("ack",ak);var akp=[{k:"ack",v:ak}];
+        if(req.remember){u.rec.sig=aks;db.put("teacher",u.rec);akp.push({k:"teacher",v:pub(u.rec)})}
+        log(ctx,u,"assign.ack",aa.id);return out(akp);
+      }
+      /* أعمال الاختبارات: إقرار إنهاء المنهج */
+      case"iqrar.save":{teacherOnly(u);var IQ=req.iqrar||{},iqt=+IQ.term===2?2:1,iqid=u.rec.id+":"+iqt,iqx=db.get("iqrar",iqid);
+        if(iqx)throw E("سبق أن وقّعت الإقرار لهذا الفصل. اطلب من الإدارة إعادة فتحه للتعديل.");
+        var iqr=(Array.isArray(IQ.rows)?IQ.rows:[]).slice(0,6).map(function(r){r=r||{};return{s:String(r.s||"").trim().slice(0,60),g:String(r.g||"").trim().slice(0,40)}}).filter(function(r){return r.s||r.g});
+        var iqn=!!IQ.notDone,iqs=String(IQ.notSubj||"").trim().slice(0,80),iqw=String(IQ.why||"").trim().slice(0,1500);
+        if(!iqr.length&&!iqn)throw E("أضف المواد والصفوف التي أنهيت تدريسها.");
+        if(iqn&&(!iqs||!iqw))throw E("اكتب المادة التي لم تنهِ مقررها وأسباب ذلك.");
+        var iqg=String(req.sig||"");if(!/^data:image\/png;base64,/.test(iqg)||iqg.length>90000)throw E("ارسم توقيعك أولًا.");
+        var iq={id:iqid,teacher:u.rec.id,term:iqt,name:u.rec.name,rows:iqr,notDone:iqn,notSubj:iqn?iqs:"",why:iqn?iqw:"",sig:iqg,at:now,appr:{}};
+        db.put("iqrar",iq);var iqp=[{k:"iqrar",v:iq}];if(req.remember){u.rec.sig=iqg;db.put("teacher",u.rec);iqp.push({k:"teacher",v:pub(u.rec)})}
+        log(ctx,u,"iqrar.save",iqid);return out(iqp);
+      }
+      case"iqrar.approve":{need(u,"tests");var ia=db.get("iqrar",req.id);if(!ia)throw E("الإقرار غير موجود.");if(!u.rec.sig)throw E("ارسم توقيعك أولًا من زر «توقيعي».");
+        ia.appr=ia.appr||{};ia.appr[u.rec.id==="principal"?"head":"vice"]={name:u.rec.name,sig:u.rec.sig,at:now};db.put("iqrar",ia);log(ctx,u,"iqrar.approve",ia.id);return out([{k:"iqrar",v:ia}]);
+      }
+      case"iqrar.reopen":{need(u,"tests");var ir=db.get("iqrar",req.id);if(!ir)throw E("الإقرار غير موجود.");db.del("iqrar",ir.id);log(ctx,u,"iqrar.reopen",ir.id);return out([],[{k:"iqrar",id:ir.id}]);
       }
       /* منجزاتنا */
       case"achv.save":{need(u,"school");var A=req.achv||{};if(!String(A.title||"").trim())throw E("اكتب عنوان الإنجاز.");
@@ -1745,7 +1841,7 @@ const subjColor=s=>{const base=s.replace(/ \(.+\)/,"");const keys=[...new Set(DB
 const REMOTE=!!(window.CONFIG&&CONFIG.API_URL);
 const TOKEN_KEY="shorouq-token";
 let TOKEN=null;try{TOKEN=localStorage.getItem(TOKEN_KEY)}catch(e){}
-const emptyDB=()=>({me:null,teachers:[],staff:[],files:[],docs:[],evals:[],perfs:[],circulars:[],ulinks:[],visits:[],achv:[],social:{},school:{vision:{text:""},mission:{text:""},charter:{text:""}},settings:{active:1,open:{"1":true,"2":false},deadline:{}},meta:{}});
+const emptyDB=()=>({me:null,teachers:[],staff:[],files:[],docs:[],evals:[],perfs:[],circulars:[],ulinks:[],visits:[],achv:[],assigns:[],acks:[],iqrars:[],social:{},school:{vision:{text:""},mission:{text:""},charter:{text:""}},settings:{active:1,open:{"1":true,"2":false},deadline:{}},meta:{}});
 let DB=emptyDB(),SESSION=null,term=1,LAST_SYNC=0;
 
 /* demo storage: same backend logic (CORE) running in the browser */
@@ -1780,7 +1876,7 @@ async function remoteCall(req){
   if(!r.ok)throw new Error("http "+r.status);return await r.json();
 }
 function uid2(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}
-const KMAP={teacher:"teachers",staff:"staff",file:"files",doc:"docs",eval:"evals",circ:"circulars",perf:"perfs",ulink:"ulinks",visit:"visits",achv:"achv"};
+const KMAP={teacher:"teachers",staff:"staff",file:"files",doc:"docs",eval:"evals",circ:"circulars",perf:"perfs",ulink:"ulinks",visit:"visits",achv:"achv",assign:"assigns",ack:"acks",iqrar:"iqrars"};
 function applyPatch(r){
   (r.put||[]).forEach(({k,v})=>{
     if(k==="school"){DB.school=v;return}if(k==="settings"){DB.settings=v;return}if(k==="social"){DB.social=v;return}
@@ -1791,7 +1887,7 @@ function applyPatch(r){
   (r.del||[]).forEach(({k,id})=>{const arr=DB[KMAP[k]];if(!arr)return;const i=arr.findIndex(x=>String(x.id)===String(id));if(i>=0)arr.splice(i,1)});
 }
 function setSnapshot(r){
-  DB={me:r.me,teachers:r.teachers||[],staff:r.staff||[],files:r.files||[],docs:r.docs||[],evals:r.evals||[],perfs:r.perfs||[],circulars:r.circulars||[],ulinks:r.ulinks||[],visits:r.visits||[],achv:r.achv||[],social:r.social||{},school:r.school,settings:r.settings,meta:r.meta||{}};
+  DB={me:r.me,teachers:r.teachers||[],staff:r.staff||[],files:r.files||[],docs:r.docs||[],evals:r.evals||[],perfs:r.perfs||[],circulars:r.circulars||[],ulinks:r.ulinks||[],visits:r.visits||[],achv:r.achv||[],assigns:r.assigns||[],acks:r.acks||[],iqrars:r.iqrars||[],social:r.social||{},school:r.school,settings:r.settings,meta:r.meta||{}};
   SESSION={type:r.me.kind==="teacher"?"teacher":"admin",user:r.me.user};LAST_SYNC=Date.now();
   if(!setSnapshot.done){term=+DB.settings.active||1;setSnapshot.done=true}
 }
@@ -1814,7 +1910,7 @@ async function act(action,payload,okMsg){try{const r=await api(action,payload);i
 function clearLogin(){TOKEN=null;try{localStorage.removeItem(TOKEN_KEY)}catch(e){}DB=emptyDB();SESSION=null;setSnapshot.done=false}
 async function sync(force){
   if(!TOKEN||!SESSION)return;if(!force&&(Date.now()-LAST_SYNC<120000))return;
-  if(document.querySelector(".modal")||location.hash.startsWith("#doc-")||location.hash.startsWith("#eval-")||location.hash.startsWith("#visit-"))return;
+  if(document.querySelector(".modal")||location.hash.startsWith("#doc-")||location.hash.startsWith("#eval-")||location.hash.startsWith("#visit-")||location.hash.startsWith("#assign-")||!!document.getElementById("iqForm"))return;
   if(typeof ratesPending==="function"&&ratesPending())return;
   try{const r=await api("bootstrap",{},{quiet:true});setSnapshot(r);render()}catch(e){}
 }
@@ -2131,7 +2227,7 @@ function adminPages(){
   const P=[["dashboard","المتابعة",["dashboard"],"الرئيسية"],
     ["teachers","المعلمون",["teachers"],"المنسوبون"],["staff","الإداريون",["teachers"],"المنسوبون"],["accounts","الحسابات",["accounts","*owner"],"المنسوبون"],
     ["visits","الزيارات الصفية",["visits"],"الإشراف والمتابعة"],["review","الشواهد",["review"],"الإشراف والمتابعة"],["evaluation","التقييم والتقارير",["evaluate","approveEval","reports"],"الإشراف والمتابعة"],
-    ["perf","الأداء الوظيفي",["perform","reports"],"الإشراف والمتابعة"],["tests","الاختبارات",["tests"],"الإشراف والمتابعة"],
+    ["perf","الأداء الوظيفي",["perform","reports"],"الإشراف والمتابعة"],["tests","الاختبارات",["tests"],"الإشراف والمتابعة"],["exw","أعمال الاختبارات",["tests"],"الإشراف والمتابعة"],
     ["achv","منجزاتنا",["*"],"المدرسة"],["circulars","التعاميم",["*"],"المدرسة"],["tables","الجداول والقوائم",["*"],"المدرسة"],["links","روابط تهمك",["school"],"المدرسة"],
     ["social","مواقع تواصلنا",["school"],"المدرسة"],["settings","الفترات",["periods"],"المدرسة"]];
   return P.filter(([,,ps])=>ps.some(p=>p==="*"?true:p==="*owner"?isOwner():can(p)));
@@ -2143,11 +2239,11 @@ function shell(inner){
   const ur=isA?0:unreadCount(acc);
   const av=acc.photo?`<img src="${acc.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc((acc.name||"؟")[0]);
   const home=isA?"#"+(adminPages()[0]?.[0]||""):"#my";
-  const pend=isA?(can("approve")?pendingCount():0)+(can("review")?pendingReview():0):ur+visitsToSign();
+  const pend=isA?(can("approve")?pendingCount():0)+(can("review")?pendingReview():0):ur+visitsToSign()+exwPending();
   root.innerHTML=`<aside class="side" id="side" aria-label="القائمة الرئيسية">
     <a class="sb-brand" href="${home}"><span class="logo"><img src="${LOGO}" alt=""></span><span><b>بوابة إنجاز منسوبي المدرسة</b><small>ابتدائية شروق المعرفة النموذجية</small></span></a>
     <div class="sb-user"><span class="av">${av}</span><span class="nm">${esc(isA?acc.name:"أ. "+acc.name)}<small>${esc(isA?(acc.title||""):(acc.subject||""))}</small></span></div>
-    <div class="sb-tools">${isA?"":`<button class="bell" id="bell" aria-label="التنبيهات${ur?` (${ur} جديدة)`:""}" title="التنبيهات">🔔${ur?`<span class="bdg">${ur}</span>`:""}</button>`}${themeBtn()}${isA&&can("visits")?`<button id="sigBtn" title="توقيعي للزيارات الصفية" aria-label="توقيعي">✍️${acc.sig?"":"<small> توقيعي</small>"}</button>`:""}<button id="cpw" title="تغيير كلمة المرور" aria-label="تغيير كلمة المرور">🔑</button><button id="logout">خروج</button></div>
+    <div class="sb-tools">${isA?"":`<button class="bell" id="bell" aria-label="التنبيهات${ur?` (${ur} جديدة)`:""}" title="التنبيهات">🔔${ur?`<span class="bdg">${ur}</span>`:""}</button>`}${themeBtn()}${isA&&(can("visits")||can("tests"))?`<button id="sigBtn" title="توقيعي للزيارات الصفية" aria-label="توقيعي">✍️${acc.sig?"":"<small> توقيعي</small>"}</button>`:""}<button id="cpw" title="تغيير كلمة المرور" aria-label="تغيير كلمة المرور">🔑</button><button id="logout">خروج</button></div>
     <nav class="sb-nav" aria-label="التنقل">${sideNav()}</nav>
     ${isA?`<div class="sb-id">${SCHOOL_SECS.map(([k,t,i])=>`<button data-school="${k}">${i} ${t}</button>`).join("")}</div>`:""}
     <div class="sb-foot"><div class="sb-gt" style="padding:0 2px 6px">مواقع تواصلنا</div>${socialBar()}<div class="yr">العام الدراسي 2026/2027</div></div>
@@ -2675,7 +2771,7 @@ function renderSheets(d,key){
   const foot=i=>`<div class="pfoot2"><span>ابتدائية شروق المعرفة النموذجية · حيث التميز</span><span class="pg">${lg==="ar"?`صفحة ${i+1} من ${N}`:`Page ${i+1} of ${N}`}</span><span${approved?' class="ok"':""}>${approved?`✓ ${lg==="ar"?"معتمد من إدارة المدرسة":"Approved"} · ${fmtDate(d.review?.at)}`:(lg==="ar"?"العام الدراسي 2026 – 2027م":"2026 – 2027")}</span></div>`;
   const html=`<div class="sheets">${pages.map((pg,i)=>{const over=lim&&i>=lim;
     return `<div class="paper${over?" over":""}${FS.cls}" dir="${lg==="en"?"ltr":"rtl"}" lang="${lg}" style="--tc:${ty.color}${FS.style}"><div class="pbody">${pg.map(b=>b.html).join("")}</div>${foot(i)}${over?`<div class="overbadge">⚠️ هذه الصفحة خارج الحد المسموح (${limitText(d.type)})</div>`:""}</div>`}).join("")}</div>`;
-  body.innerHTML="";return{html,n:N};
+  body.innerHTML="";return{html:lg==="ar"?arDigitsHTML(html):html,n:N};
 }
 const paperHTML=(d,key)=>renderSheets(d,key).html;
 const imgsReady=el=>Promise.all([...el.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
@@ -3580,6 +3676,7 @@ function render(){
     const dd=h.startsWith("doc-")&&DB.docs.find(x=>x.id===h.slice(4)&&x.teacher===acc.id);
     if(dd){shell(editorPage(dd));bindEditor(dd);document.getElementById("xwBtn").onclick=()=>exportWord(EDIT,KEYVIEW);document.getElementById("xpBtn").onclick=()=>exportPDF(EDIT,KEYVIEW)}
     else if(h==="visits"&&!isAdm(acc)){shell(teacherVisitsPage(acc));bindTeacherVisits(acc)}
+    else if(h==="exw"&&!isAdm(acc)){shell(teacherExwPage(acc));bindTeacherExw(acc)}
     else if(h==="achv"){shell(achvPage());bindAchv()}
     else if(h==="builder"){shell(docsPage(acc,false));bindDocs(acc,false)}
     else if(h==="circulars"){shell(circularsPage("circ"));bindCirculars("circ")}
@@ -3599,14 +3696,16 @@ function render(){
     const pe=!pn&&h.startsWith("perf-")&&pvw&&(DB.perfs||[]).find(x=>x.id===h.slice(5));
     const vv=h.startsWith("visit-")&&(can("visits")||can("teachers")||can("reports"));
     const vo=vv&&(h.startsWith("visit-new")?(can("visits")?newVisit():null):(DB.visits||[]).find(x=>x.id===h.slice(6)));
-    if(vo){shell(visitFormPage(vo));bindVisitForm(vo)}
+    const asg=h.startsWith("assign-")&&can("tests")?(h==="assign-new"?newAssign():(DB.assigns||[]).find(x=>x.id===h.slice(7))):null;
+    if(asg){shell(assignEditPage(asg));bindAssignEdit(asg)}
+    else if(vo){shell(visitFormPage(vo));bindVisitForm(vo)}
     else if(pn){shell(perfFormPage({},pn));bindPerfForm({},pn)}
     else if(pe&&tById(pe.teacher)){const tt=tById(pe.teacher);shell(perfFormPage(pe,tt));bindPerfForm(pe,tt)}
     else if(t){setProf(t);shell(teacherPage(t,true));bindTeacher(t,true);addVisitsSection(t,true)}
     else if(et){setProf(et);shell(evalPage(et));bindEval(et)}
     else if(rt){setProf(rt);shell(reportPage(rt,true));bindReport(rt,true)}
     else if(ok.includes(h)){
-      const P={teachers:[()=>{LISTK="t";return adminTeachers()},bindTeachers],staff:[()=>{LISTK="a";return adminTeachers()},bindTeachers],visits:[visitsPage,bindVisits],achv:[achvPage,bindAchv],social:[socialPage,bindSocial],dashboard:[adminDash,bindTermSeg],review:[reviewPage,bindReview],evaluation:[evaluationPage,bindEvaluation],
+      const P={teachers:[()=>{LISTK="t";return adminTeachers()},bindTeachers],staff:[()=>{LISTK="a";return adminTeachers()},bindTeachers],visits:[visitsPage,bindVisits],exw:[exwAdminPage,bindExwAdmin],achv:[achvPage,bindAchv],social:[socialPage,bindSocial],dashboard:[adminDash,bindTermSeg],review:[reviewPage,bindReview],evaluation:[evaluationPage,bindEvaluation],
         tests:[()=>docsPage(null,true),()=>bindDocs(null,true)],circulars:[()=>circularsPage("circ"),()=>bindCirculars("circ")],tables:[()=>circularsPage("tables"),()=>bindCirculars("tables")],links:[linksPage,bindLinks],settings:[settingsPage,bindSettings],perf:[perfListPage,bindPerfList],accounts:[adminAccounts,bindAccounts]}[h];
       shell(P[0]());P[1]();
     }
@@ -3665,12 +3764,12 @@ function socialBar(){const S=DB.social||{},ed=SESSION?.type==="admin"&&can("scho
     :`<span class="off" title="${l}${ed?" — لم يُضف الرابط بعد":""}">${socIcon(k)}</span>`).join("")}</div>`}
 
 /* ---------- الشريط الجانبي ---------- */
-const NAVI={dashboard:"📊",teachers:"👩‍🏫",staff:"🗂️",accounts:"👤",visits:"🏫",review:"✔️",evaluation:"📝",perf:"📋",tests:"🧾",achv:"🏆",circulars:"📣",tables:"📅",links:"🔗",social:"🌐",settings:"🔓",
+const NAVI={dashboard:"📊",teachers:"👩‍🏫",staff:"🗂️",accounts:"👤",visits:"🏫",review:"✔️",evaluation:"📝",perf:"📋",tests:"🧾",exw:"🗂",achv:"🏆",circulars:"📣",tables:"📅",links:"🔗",social:"🌐",settings:"🔓",
   my:"🎒",report:"📑",perfs:"📋",builder:"🧾"};
 function navKey(h){h=h.replace(/^#/,"");
   if(h.startsWith("t-")){const t=tById(h.slice(2));return t&&isAdm(t)?"staff":"teachers"}
   if(/^(eval|report)-/.test(h))return SESSION?.type==="admin"?"evaluation":"report";
-  if(h.startsWith("perf-"))return "perf";if(h.startsWith("visit-"))return "visits";if(h.startsWith("doc-"))return "builder";return h}
+  if(h.startsWith("perf-"))return "perf";if(h.startsWith("visit-"))return "visits";if(h.startsWith("assign-"))return "exw";if(h.startsWith("doc-"))return "builder";return h}
 const visitsToSign=()=>(DB.visits||[]).filter(v=>v.status==="approved").length;
 function sideNav(){
   const isA=SESSION.type==="admin",acc=me(),cur=navKey(location.hash);
@@ -3678,7 +3777,7 @@ function sideNav(){
   if(isA){const badge={tests:can("approve")?pendingCount():0,review:can("review")?pendingReview():0,visits:(DB.visits||[]).filter(v=>v.status==="draft").length};
     const G={};adminPages().forEach(([k,l,,g])=>{(G[g]=G[g]||[]).push([k,l,badge[k]||0])});groups=Object.entries(G)}
   else{const A=isAdm(acc);
-    groups=[["حقيبتي",[["my","حقيبتي",0],["report",A?"تقرير الإنجاز":"تقرير إنجاز المعلم",0],...(A?[]:[["perfs","تقارير الأداء الوظيفي",0,(DB.perfs||[]).length],["builder","الاختبارات وأوراق العمل",0],["visits","الزيارات الصفية",visitsToSign()]])]],
+    groups=[["حقيبتي",[["my","حقيبتي",0],["report",A?"تقرير الإنجاز":"تقرير إنجاز المعلم",0],...(A?[]:[["perfs","تقارير الأداء الوظيفي",0,(DB.perfs||[]).length],["builder","الاختبارات وأوراق العمل",0],["visits","الزيارات الصفية",visitsToSign()],["exw","أعمال الاختبارات",exwPending()]])]],
       ["المدرسة",[["achv","منجزاتنا",0],["circulars","لوائح العمل والتعاميم",0,newCount(acc,"circ")],["tables","الجداول وقوائم الفصول",0,newCount(acc,"tables")],["links","روابط تهمك",0,(DB.ulinks||[]).length]]]]}
   return groups.map(([g,its])=>`<div class="sb-g"><div class="sb-gt">${g}</div>${its.map(([k,l,b,soft])=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}><span class="ni">${NAVI[k]||"•"}</span><span class="nl">${l}</span>${b?`<span class="badge">${b}</span>`:soft?`<span class="badge soft">${soft}</span>`:""}</a>`).join("")}</div>`).join("");
 }
@@ -3980,7 +4079,7 @@ async function buildDocx(d,key){
   const pic=(m,wmm)=>{if(!m)return "";const cx=Math.round(wmm*36000),cy=Math.round(cx*m.dim[1]/m.dim[0]),n=pid++;
     return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Picture ${n}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="img${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${m.id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
   /* runs from the rich-text markup */
-  const run=(t,o={})=>t?`<w:r><w:rPr>${o.b?"<w:b/><w:bCs/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:""}${o.u?'<w:u w:val="single"/>':""}${o.va?`<w:vertAlign w:val="${o.va}"/>`:""}${RTL?"<w:rtl/>":""}</w:rPr><w:t xml:space="preserve">${String(t).split("\n").map(xe).join('</w:t><w:br/><w:t xml:space="preserve">')}</w:t></w:r>`:"";
+  const run=(t,o={})=>t?`<w:r><w:rPr>${o.b?"<w:b/><w:bCs/>":""}${o.c?`<w:color w:val="${o.c}"/>`:""}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:""}${o.u?'<w:u w:val="single"/>':""}${o.va?`<w:vertAlign w:val="${o.va}"/>`:""}${RTL?"<w:rtl/>":""}</w:rPr><w:t xml:space="preserve">${(RTL?arDigits(String(t)):String(t)).split("\n").map(xe).join('</w:t><w:br/><w:t xml:space="preserve">')}</w:t></w:r>`:"";
   const runs=(s,o={})=>{s=String(s||"").replace(/\$([^$]+)\$/g,"$1").replace(/\{\s*([^{}\/]+?)\s*\/\s*([^{}]+?)\s*\}/g,"$1/$2").replace(/(?:√|sqrt)\(([^()]*)\)/g,"√$1").replace(/∛\(([^()]*)\)/g,"∛$1").replace(/_{3,}|\.{6,}/g,"……………");
     let out="";const re=/\*\*(.+?)\*\*|\^\(([^()]*)\)|_\(([^()]*)\)/g;let i=0,m;
     while((m=re.exec(s))){out+=run(s.slice(i,m.index),o);if(m[1]!==undefined)out+=run(m[1],Object.assign({},o,{b:1}));else if(m[2]!==undefined)out+=run(m[2],Object.assign({},o,{va:"superscript"}));else out+=run(m[3],Object.assign({},o,{va:"subscript"}));i=re.lastIndex}
@@ -4044,8 +4143,9 @@ async function buildDocx(d,key){
   if(d.showTeacher&&teacher)B+=P(run(T.teacher+": ",{b:1})+run(teacher.name),{jc:"center"});
   const font=WFONT[d.font]||"Arial";
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${B}<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/><w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:left w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:bottom w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:right w:val="single" w:sz="10" w:space="18" w:color="111111"/></w:pgBorders>${RTL?"<w:bidi/>":""}</w:sectPr></w:body></w:document>`;
-  const fld=c=>`<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${c} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${B}<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/><w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:left w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:bottom w:val="single" w:sz="10" w:space="18" w:color="111111"/><w:right w:val="single" w:sz="10" w:space="18" w:color="111111"/></w:pgBorders>${RTL?'<w:pgNumType w:fmt="hindiNumbers"/><w:bidi/>':""}</w:sectPr></w:body></w:document>`;
+  const fR=RTL?'<w:rPr><w:color w:val="6B7A3A"/><w:sz w:val="'+(16+BUMP)+'"/><w:szCs w:val="'+(16+BUMP)+'"/><w:rtl/><w:lang w:bidi="ar-SA"/></w:rPr>':"";
+  const fld=c=>`<w:r>${fR}<w:fldChar w:fldCharType="begin"/></w:r><w:r>${fR}<w:instrText xml:space="preserve"> ${c}${RTL?" \\* HINDIARABIC":""} </w:instrText></w:r><w:r>${fR}<w:fldChar w:fldCharType="separate"/></w:r><w:r>${fR}<w:t>${RTL?"١":"1"}</w:t></w:r><w:r>${fR}<w:fldChar w:fldCharType="end"/></w:r>`;
   const footer=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:p><w:pPr>${RTL?"<w:bidi/>":""}<w:jc w:val="center"/></w:pPr>${run("ابتدائية شروق المعرفة النموذجية · ",{sz:16+BUMP,c:"6B7A3A"})}${run(lg==="ar"?"صفحة ":"Page ",{sz:16+BUMP,c:"6B7A3A"})}${fld("PAGE")}${run(lg==="ar"?" من ":" of ",{sz:16+BUMP,c:"6B7A3A"})}${fld("NUMPAGES")}</w:p></w:ftr>`;
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}" w:eastAsia="${font}"/><w:sz w:val="${SZ}"/><w:szCs w:val="${SZ}"/><w:lang w:val="${RTL?"ar-SA":"en-US"}" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
   const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
@@ -4089,6 +4189,213 @@ const DUR_OPTS=[15,20,25,30,35,40,45,50,60,75,90,105,120,135,150,180,210,240];
 function durSelect(v){const cur=String(v==null?"":v).trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));const list=DUR_OPTS.map(String);
   const extra=cur&&!list.includes(cur)?`<option value="${esc(String(v))}" selected>${esc(durTxt(v))}</option>`:"";
   return `<select data-f="duration"><option value="" ${cur?"":"selected"}>— بدون —</option>${extra}${list.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${durTxt(x)}</option>`).join("")}</select>`}
+
+/* ---------- الأرقام العربية (٠١٢٣٤٥٦٧٨٩) في أوراق الاختبارات العربية ---------- */
+const arDigits=t=>String(t).replace(/(\d)\.(?=\d)/g,"$1٫").replace(/\d/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
+/* نص الصفحة فقط: لا تُمس الوسوم ولا السمات (روابط الصور، الأنماط) ولا الرموز مثل &#160; */
+const arDigitsHTML=h=>h.replace(/>([^<]+)</g,(m,txt)=>">"+txt.replace(/&#?\w+;|[^&]+/g,x=>x[0]==="&"?x:arDigits(x))+"<");
+
+/* =====================================================================
+   أعمال الاختبارات: تكليف وضع الأسئلة + إقرار إنهاء المنهج
+   ===================================================================== */
+const hijri=ts=>{try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).format(new Date(ts||Date.now()))}catch(e){return fmtDate(ts)}};
+const hYear=ts=>{try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{year:"numeric"}).format(new Date(ts||Date.now())).replace(/\s*هـ$/,"")+"هـ"}catch(e){return "١٤٤٨هـ"}};
+const TERM_ORD={1:"الأول",2:"الثاني"};
+const exTeachers=()=>DB.teachers.filter(t=>!isAdm(t)&&t.active!==false).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+const myAck=(a,tid)=>(DB.acks||[]).find(k=>k.assign===a.id&&k.teacher===tid);
+const myIqrar=(tid,tm=term)=>(DB.iqrars||[]).find(q=>q.teacher===tid&&q.term===tm);
+function exwPending(){if(SESSION?.type!=="teacher")return 0;const t=me();if(!t||isAdm(t))return 0;
+  const A=(DB.assigns||[]).filter(a=>a.status==="sent");return A.filter(a=>!myAck(a,t.id)).length+(A.some(a=>a.term===term)&&!myIqrar(t.id)?1:0)}
+
+/* ---------- قالب التكليف (حسب نموذج المدرسة) ---------- */
+const EXW_SUBJ={"لغتي":"العربية","رياضيات":"الرياضيات","علوم":"العلوم","ENGLISH":"الإنجليزية"};
+const EXW_ROWS=[["الأول","لغتي","أحمد محمد"],["الأول","رياضيات","أسامة رياض"],["الثاني","لغتي","أحمد محمد"],["الثاني","رياضيات","أسامة رياض"],
+  ["الثالث","لغتي","حسن شحات"],["الثالث","رياضيات","أسامة رياض"],["الثالث","علوم","إبراهيم يسري"],["الثالث","ENGLISH","أحمد إسماعيل"],
+  ["الرابع","لغتي","إيهاب أبو العلا / محمد حسن / حسن شحات"],["الرابع","رياضيات","خلدون الفقيه / أسامة رياض"],["الرابع","علوم","أحمد رجب / إبراهيم يسري"],["الرابع","ENGLISH","محمد حامد / أحمد إسماعيل"],
+  ["الخامس","لغتي","محمود الدويك"],["الخامس","رياضيات","أحمد عيد"],["الخامس","علوم","أحمد رجب / الشحات سعيد"],["الخامس","ENGLISH","محمد حامد / محمد رفعت"],
+  ["السادس","لغتي","كامل سيد علي"],["السادس","رياضيات","محمد عمر / محمد عبده"],["السادس","علوم","الشحات سعيد"],["السادس","ENGLISH","محمد رفعت"]];
+const EXW_GUIDE=["يقوم كل زميل بوضع اختبارين أساسي وبديل ونموذجين بديلين وتسليمهم الخميس الموافق ٢٠٢٦/١٢/١٧ بعد اعتماد المشرف.",
+  "يرفع على منصة بايونير حسب الجدول المحدد حال كان الاختبار عن بعد.",
+  "درجة الاختبار من أربعين درجة شامل لجميع دروس ومهارات كتاب الطالب من الأسبوع الأول إلى الأسبوع الثامن عشر.",
+  "المراجعة الدقيقة عند وضع الأسئلة والتنسيق الجيد ومراعاة الفروق الفردية بين الطلاب وجدول المواصفات.",
+  "التدرج في الأسئلة من السهل إلى المتوسط ثم الأسئلة التي تقيس مهارات التفكير العليا.",
+  "وضوح صياغة الأسئلة وخلوها من الغموض أو الاحتمالات المتعددة.",
+  "سرية الاختبار مسؤوليتها على المعلم المكلف."];
+const EXW_SIGN=[{t:"ضبط وتحكم",n:"محمود الدويك"},{t:"وكيل المدرسة",n:"سعودي البدري"},{t:"مدير المدرسة",n:"عبد الرحمن الجبالي"}];
+function matchTeacher(name,subj){const nt=norm(name).split(" ").filter(Boolean);if(!nt.length)return null;const flat=s=>norm(s).replace(/\s+/g,"");
+  let c=exTeachers().filter(t=>nt.every(w=>flat(t.name).includes(w)));const hint=EXW_SUBJ[subj];
+  if(c.length>1&&hint){const c2=c.filter(t=>norm(t.subject).includes(norm(hint)));if(c2.length)c=c2}
+  if(c.length>1){const c3=c.filter(t=>norm(t.name).startsWith(nt[0]));if(c3.length)c=c3}
+  return c.length===1?c[0].id:null}
+function newAssign(){
+  const rows=EXW_ROWS.map(([g,s,names])=>{const t=[],rest=[];names.split("/").map(x=>x.trim()).filter(Boolean).forEach(n=>{const id=matchTeacher(n,s);if(id&&!t.includes(id))t.push(id);else if(!id)rest.push(n)});return{g,s,t,n:rest.join(" / ")}});
+  return{id:"",term,status:"draft",title:`تكليف وضع اختبارات نهاية الفصل الدراسي ${TERM_ORD[term]} ( دور أول ) للعام ${hYear()}`,rows,guide:[...EXW_GUIDE],signers:EXW_SIGN.map(x=>({...x}))}}
+
+/* ---------- ورقة التكليف (A4) ---------- */
+const rowNames=r=>[...(r.t||[]).map(id=>tById(id)?.name).filter(Boolean),...(r.n?[r.n]:[])];
+function exHead(){return `<header class="xhd"><div class="xhd-ar">المملكة العربية السعودية<br>وزارة التعليم<br>الإدارة العامة للتعليم بمنطقة الرياض<br>ابتدائية شروق المعرفة النموذجية</div>
+  <div class="xhd-moe"><img src="${MOE_LOGO}" alt="وزارة التعليم"></div><div class="xhd-sc"><img src="${LOGO}" alt=""><small>ابتدائية شروق المعرفة النموذجية</small></div></header>`}
+function assignSheet(a,hiTid){
+  const R=a.rows||[],acks=(DB.acks||[]).filter(k=>k.assign===a.id),ackOf=id=>acks.find(k=>k.teacher===id);
+  const span=R.map((r,i)=>{if(i>0&&R[i-1].g===r.g)return 0;let n=1;while(i+n<R.length&&R[i+n].g===r.g)n++;return n});
+  const body=R.map((r,i)=>{const hi=hiTid&&(r.t||[]).includes(hiTid),ids=r.t||[];
+    return `<tr${hi?' class="hi"':""}>${span[i]?`<td class="g" rowspan="${span[i]}">${esc(r.g)}</td>`:""}<td class="s"${/[a-z]/i.test(r.s)?' dir="ltr"':""}>${esc(r.s)}</td>
+      <td class="t">${rowNames(r).map(esc).join(" / ")}</td>
+      <td class="sg">${ids.map(id=>{const k=ackOf(id);return k?`<img src="${k.sig}" alt="">`:""}).join("")}</td>
+      <td class="rc">${ids.map(id=>{const k=ackOf(id);return k?`<span>✓ ${esc(hijri(k.at))}</span>`:""}).join("")}</td>
+      ${i===0?`<td class="gd" rowspan="${R.length}"><ol>${(a.guide||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></td>`:""}</tr>`}).join("");
+  return `<div class="sheets"><div class="paper xpaper asheet" dir="rtl"><div class="pbody">${exHead()}
+    <h1 class="xtitle">${esc(a.title||"")}</h1>
+    <table class="atab"><thead><tr><th>الصف</th><th>المادة</th><th>المعلم المكلف</th><th>التوقيع</th><th>تم الاستلام</th><th class="gdh">إرشادات هامة للمكلفين</th></tr></thead><tbody>${body||'<tr><td colspan="6">—</td></tr>'}</tbody></table>
+    <div class="xsigners">${(a.signers||[]).map(x=>`<div><b>${esc(x.t)}</b><span>${esc(x.n)}</span></div>`).join("")}</div>
+    </div><div class="pfoot2"><span>ابتدائية شروق المعرفة النموذجية · حيث التميز</span><span>${a.sentAt?"أُرسل "+esc(hijri(a.sentAt)):"مسودة"}</span><span>أعمال الاختبارات</span></div></div></div>`}
+
+/* ---------- ورقة الإقرار (A4) ---------- */
+function iqrarSheet(q,t){t=t||tById(q.teacher)||{};const rows=[...(q.rows||[])];while(rows.length<6)rows.push({s:"",g:""});const ap=q.appr||{};
+  const dots='<i class="dots"></i>';
+  return `<div class="paper xpaper iqsheet" dir="rtl"><div class="pbody">${exHead()}
+    <div class="iqbar"><span><b>المدرسة:</b> ابتدائية شروق المعرفة النموذجية</span><span><b>العام الدراسي:</b> ${esc(hYear(q.at))}</span><span><b>الفصل الدراسي:</b> ${TERM_ORD[q.term]||""}</span></div>
+    <h1 class="xtitle box">إقرار معلم المادة</h1>
+    <p class="iqp">أقر أنا المعلم / <b class="iqfill">${esc(q.name||t.name||"")}</b></p>
+    <p class="iqp">بأنني: ${q.rows&&q.rows.length?"☑":"☐"} أنهيت تدريس كامل المقررات الدراسية في الوقت المحدد:</p>
+    <table class="iqtab"><thead><tr><th>م</th><th>المادة</th><th>الصف</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${(i+1).toLocaleString("ar-SA")}</td><td>${esc(r.s)}</td><td>${esc(r.g)}</td></tr>`).join("")}</tbody></table>
+    <p class="iqp">${q.notDone?"☑":"☐"} لم أنهِ تدريس كامل المقرر الدراسي لمادة <b class="iqfill">${q.notDone?esc(q.notSubj):""}</b> للأسباب التالية:</p>
+    <div class="iqwhy">${q.notDone?esc(q.why):dots+dots+dots}</div>
+    <table class="iqsig"><tr><td><b>معلم المادة:</b> ${esc(q.name||t.name||"")}</td><td><b>التوقيع:</b> ${q.sig?`<img src="${q.sig}" alt="">`:""}</td><td><b>التاريخ:</b> ${q.at?esc(hijri(q.at)):"&nbsp;&nbsp;/&nbsp;&nbsp;/ "+hYear()}</td></tr></table>
+    <div class="iqapp"><div><b>الوكيل التعليمي:</b> سعودي البدري${ap.vice?`<img src="${ap.vice.sig}" alt="">`:"<i></i>"}</div><div><b>مدير المدرسة:</b> عبد الرحمن الجبالي${ap.head?`<img src="${ap.head.sig}" alt="">`:"<i></i>"}</div></div>
+    </div><div class="pfoot2"><span>ابتدائية شروق المعرفة النموذجية · حيث التميز</span><span>${q.at?"وُقّع إلكترونيًا "+esc(fmtDate(q.at)):""}</span><span>إقرار إنهاء المنهج</span></div></div>`}
+
+async function printHTML(html,title){const pr=document.getElementById("print-root");pr.innerHTML=html;await imgsReady(pr);try{await document.fonts.ready}catch(e){}document.title=title;window.print()}
+function previewModal(title,html,extra="",onMount){
+  modal(`<div class="vh"><h2>${title}</h2><div class="row-actions">${extra}<button class="btn ghost sm" id="xpPrint">🖨️ طباعة / PDF</button><button class="btn ghost sm" data-close>إغلاق</button></div></div>
+    <div class="pv-wrap" id="xpv"><div class="pv-scale">${html}</div></div>`,(box,close)=>{const w=box.querySelector("#xpv");requestAnimationFrame(()=>fit(w));RO.observe(w);
+    box.querySelector("#xpPrint").onclick=()=>printHTML(html,title);onMount&&onMount(box,close)},{wide:true})}
+
+/* ======================= الإدارة ======================= */
+let EXT="assign";
+function exwAdminPage(){
+  const A=(DB.assigns||[]).filter(a=>a.term===term).sort((a,b)=>(b.at||0)-(a.at||0)),T=exTeachers(),Q=(DB.iqrars||[]).filter(q=>q.term===term);
+  const tabs=`<div class="chips" role="tablist"><button class="chip" data-ext="assign" aria-pressed="${EXT==="assign"}">📋 تكليف وضع الأسئلة</button><button class="chip" data-ext="iqrar" aria-pressed="${EXT==="iqrar"}">✅ إقرارات إنهاء المنهج <span class="badge soft">${Q.length}/${T.length}</span></button></div>`;
+  let body="";
+  if(EXT==="assign"){
+    body=`<div class="xbar"><a class="btn" href="#assign-new">＋ تكليف جديد من نموذج المدرسة</a></div>${A.length?A.map(a=>{const acks=(DB.acks||[]).filter(k=>k.assign===a.id),got=new Set(acks.map(k=>k.teacher));
+      const asg=new Set(a.rows.flatMap(r=>r.t||[]));
+      return `<article class="card xcard"><div class="xch"><h2>${esc(a.title)}</h2><span class="stchip ${a.status==="sent"?"st-ok":"st-draft"}">${a.status==="sent"?"✓ أُرسل لجميع المعلمين":"مسودة"}</span></div>
+        <p class="hint">${a.rows.length} صفًا · ${asg.size} معلمًا مكلفًا${a.sentAt?` · أُرسل ${esc(fmtDate(a.sentAt))}`:""}</p>
+        ${a.status==="sent"?`<div class="xprog"><div><b>${got.size}</b> من ${T.length} معلمًا أقرّوا بالاستلام</div><div class="bar"><i style="width:${T.length?Math.round(got.size/T.length*100):0}%"></i></div></div>`:""}
+        <div class="da"><button class="btn ghost sm" data-apv="${a.id}">👁️ معاينة / طباعة</button>${acks.length?"":`<a class="btn ghost sm" href="#assign-${a.id}">✏️ تعديل</a>`}
+          ${a.status==="sent"?`<button class="btn ghost sm" data-aunsend="${a.id}">↩ إلغاء الإرسال</button>`:`<button class="btn gold sm" data-asend="${a.id}">📨 إرسال لجميع المعلمين</button>`}<button class="btn danger sm" data-adel="${a.id}">حذف</button></div>
+        ${a.status==="sent"?`<details class="xacks"><summary>متابعة الاستلام (${got.size}/${T.length})</summary><table class="tbl"><thead><tr><th>المعلم</th><th>مكلف؟</th><th>الاستلام</th><th>التوقيع</th></tr></thead><tbody>
+          ${T.map(t=>{const k=acks.find(x=>x.teacher===t.id);return `<tr><td>${esc(t.name)}</td><td>${asg.has(t.id)?"✓":"—"}</td><td>${k?`<span class="stchip st-ok">✓ ${esc(fmtDate(k.at))}</span>`:'<span class="stchip st-pend">⏳ لم يستلم</span>'}</td><td>${k?`<img class="xsig" src="${k.sig}" alt="">`:""}</td></tr>`}).join("")}</tbody></table></details>`:""}
+      </article>`}).join(""):`<div class="empty"><div style="font-size:42px">📋</div>لا يوجد تكليف لهذا الفصل بعد. أنشئه من نموذج المدرسة ثم أرسله لجميع المعلمين.</div>`}`;
+  }else{
+    const nd=Q.filter(q=>q.notDone).length;
+    body=`<div class="stats xstats"><div class="stat" style="--c:var(--g1)"><div class="n">${Q.length}</div><div class="l">إقرارًا موقّعًا</div></div><div class="stat" style="--c:var(--g3)"><div class="n">${T.length-Q.length}</div><div class="l">لم يُرسل بعد</div></div><div class="stat" style="--c:var(--g4)"><div class="n">${nd}</div><div class="l">لم ينهِ المقرر</div></div></div>
+      <div class="xbar">${Q.length?`<button class="btn ghost sm" id="iqAll">🖨️ طباعة كل الإقرارات (${Q.length})</button>`:""}</div>
+      <div class="card"><table class="tbl xiq"><thead><tr><th>المعلم</th><th>الحالة</th><th>المقرر</th><th>الاعتماد</th><th></th></tr></thead><tbody>
+      ${T.map(t=>{const q=Q.find(x=>x.teacher===t.id),ap=q?.appr||{};return `<tr><td>${esc(t.name)}<small>${esc(t.subject||"")}</small></td>
+        <td>${q?`<span class="stchip st-ok">✓ موقّع ${esc(fmtDate(q.at))}</span>`:'<span class="stchip st-pend">⏳ لم يُرسل</span>'}</td>
+        <td>${q?(q.notDone?`<span class="stchip st-draft">⚠️ لم ينهِ: ${esc(q.notSubj)}</span>`:"✓ أنهى المقرر"):""}</td>
+        <td>${q?[ap.vice?"الوكيل ✓":"",ap.head?"المدير ✓":""].filter(Boolean).join(" · ")||"—":""}</td>
+        <td class="da">${q?`<button class="btn ghost sm" data-iqv="${q.id}">👁️ عرض</button>`:""}</td></tr>`}).join("")}</tbody></table></div>`;
+  }
+  return `<div class="band"><div class="wrap"><div><h1>أعمال الاختبارات</h1><p>تكليف وضع الأسئلة وإقرارات إنهاء المنهج — ${TERM_NAMES[term]}.</p></div>${termSeg()}</div></div>
+    <div class="wrap" style="padding-top:18px">${tabs}${body}</div>`}
+function bindExwAdmin(){ADRAFT=null;
+  root.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{term=+b.dataset.term;render()});
+  root.querySelectorAll("[data-ext]").forEach(b=>b.onclick=()=>{EXT=b.dataset.ext;render()});
+  const A=id=>(DB.assigns||[]).find(a=>a.id===id);
+  root.querySelectorAll("[data-apv]").forEach(b=>b.onclick=()=>previewModal("تكليف وضع الأسئلة",assignSheet(A(b.dataset.apv))));
+  root.querySelectorAll("[data-asend]").forEach(b=>b.onclick=async()=>{if(!confirm("إرسال التكليف لجميع المعلمين؟ سيظهر في صفحة كل معلم ليقر بالاستلام ويوقع."))return;if(await act("assign.send",{id:b.dataset.asend},"✅ أُرسل التكليف لجميع المعلمين"))render()});
+  root.querySelectorAll("[data-aunsend]").forEach(b=>b.onclick=async()=>{if(!confirm("إلغاء إرسال التكليف؟ سيختفي من صفحات المعلمين."))return;if(await act("assign.send",{id:b.dataset.aunsend,send:false},"تم إلغاء الإرسال"))render()});
+  root.querySelectorAll("[data-adel]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذا التكليف نهائيًا؟"))return;if(await act("assign.delete",{id:b.dataset.adel},"تم الحذف"))render()});
+  root.querySelectorAll("[data-iqv]").forEach(b=>b.onclick=()=>{const q=DB.iqrars.find(x=>x.id===b.dataset.iqv);if(!q)return;const slot=me().id==="principal"?"head":"vice",done=q.appr?.[slot];
+    previewModal("إقرار معلم المادة",`<div class="sheets">${iqrarSheet(q)}</div>`,`${done?"":`<button class="btn gold sm" id="iqAp">✍️ اعتماد وتوقيع</button>`}<button class="btn danger sm" id="iqRe" title="يحذف الإقرار ليعيد المعلم تعبئته">↩ إعادة فتح للمعلم</button>`,(box,close)=>{
+      box.querySelector("#iqAp")?.addEventListener("click",async()=>{if(!me().sig){close();mySig();return}if(await act("iqrar.approve",{id:q.id},"✅ تم الاعتماد")){close();render()}});
+      box.querySelector("#iqRe").onclick=async()=>{if(!confirm("إعادة فتح الإقرار؟ سيُحذف الإقرار الحالي ويعيد المعلم تعبئته وتوقيعه."))return;if(await act("iqrar.reopen",{id:q.id},"تمت إعادة الفتح")){close();render()}}})});
+  document.getElementById("iqAll")?.addEventListener("click",()=>{const Q=(DB.iqrars||[]).filter(q=>q.term===term);printHTML(`<div class="sheets">${Q.map(q=>iqrarSheet(q)).join("")}</div>`,"إقرارات إنهاء المنهج")});
+}
+
+/* محرر التكليف */
+let ADRAFT=null;
+function assignEditPage(a){if(!ADRAFT||ADRAFT._src!==(a.id||"new"))ADRAFT={...JSON.parse(JSON.stringify(a)),_src:a.id||"new"};const d=ADRAFT,T=exTeachers();
+  return `<div class="band"><div class="wrap"><div><a class="back" href="#exw" style="color:inherit">‹ أعمال الاختبارات</a><h1>${a.id?"تعديل التكليف":"تكليف جديد"}</h1><p>عبّئ الجدول ثم احفظه، وأرسله لجميع المعلمين من صفحة أعمال الاختبارات.</p></div></div></div>
+  <div class="wrap" style="padding-top:18px"><div class="card">
+    <label class="vf">عنوان التكليف<input id="asT" value="${esc(d.title)}"></label>
+    <div class="vf">الفصل الدراسي<div class="seg2">${[1,2].map(n=>`<button data-aterm="${n}" aria-pressed="${d.term===n}">${TERM_NAMES[n]}</button>`).join("")}</div></div>
+    <h3 class="xh3">جدول التكليف</h3>
+    <div class="arows">${d.rows.map((r,i)=>`<div class="arow" data-i="${i}">
+      <input class="ag" data-k="g" value="${esc(r.g)}" placeholder="الصف" aria-label="الصف"><input class="as" data-k="s" value="${esc(r.s)}" placeholder="المادة" aria-label="المادة">
+      <div class="at">${(r.t||[]).map(id=>`<span class="tchip">${esc(tById(id)?.name||"")}<button data-rmt="${id}" aria-label="إزالة">×</button></span>`).join("")}
+        <select data-addt aria-label="إضافة معلم"><option value="">＋ معلم</option>${T.filter(t=>!(r.t||[]).includes(t.id)).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+        <input class="an" data-k="n" value="${esc(r.n||"")}" placeholder="أسماء أخرى (اختياري)"></div>
+      <button class="ib d" data-rmrow aria-label="حذف الصف">🗑</button></div>`).join("")}</div>
+    <button class="btn ghost sm" id="asAdd">＋ صف</button>
+    <h3 class="xh3">إرشادات هامة للمكلفين <small class="hint">(كل سطر بند)</small></h3>
+    <textarea id="asG" rows="8">${esc(d.guide.join("\n"))}</textarea>
+    <h3 class="xh3">التوقيعات أسفل النموذج</h3>
+    <div class="asg">${d.signers.map((x,i)=>`<div><input data-st="${i}" value="${esc(x.t)}" placeholder="الصفة"><input data-sn="${i}" value="${esc(x.n)}" placeholder="الاسم"></div>`).join("")}</div>
+    <div class="acts" style="margin-top:16px"><button class="btn" id="asSave">💾 حفظ</button><button class="btn gold" id="asSend">📨 حفظ وإرسال لجميع المعلمين</button><button class="btn ghost" id="asPv">👁️ معاينة</button><a class="btn ghost" href="#exw">إلغاء</a></div>
+  </div></div>`}
+function bindAssignEdit(a){const d=ADRAFT;const m=root.querySelector("main");
+  const pull=()=>{d.title=m.querySelector("#asT").value;d.guide=m.querySelector("#asG").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    m.querySelectorAll(".arow").forEach(el=>{const r=d.rows[+el.dataset.i];el.querySelectorAll("[data-k]").forEach(i=>r[i.dataset.k]=i.value)});
+    m.querySelectorAll("[data-st]").forEach(i=>d.signers[+i.dataset.st].t=i.value);m.querySelectorAll("[data-sn]").forEach(i=>d.signers[+i.dataset.sn].n=i.value)};
+  const redraw=()=>{pull();const y=scrollY;shell(assignEditPage(a));bindAssignEdit(a);scrollTo(0,y)};
+  m.querySelectorAll("[data-aterm]").forEach(b=>b.onclick=()=>{d.term=+b.dataset.aterm;d.title=d.title.replace(/الدراسي (الأول|الثاني)/,"الدراسي "+TERM_ORD[d.term]);m.querySelector("#asT").value=d.title;redraw()});
+  m.querySelectorAll("[data-addt]").forEach(s=>s.onchange=()=>{if(!s.value)return;const r=d.rows[+s.closest(".arow").dataset.i];r.t=[...(r.t||[]),+s.value];redraw()});
+  m.querySelectorAll("[data-rmt]").forEach(b=>b.onclick=()=>{const r=d.rows[+b.closest(".arow").dataset.i];r.t=r.t.filter(x=>x!==+b.dataset.rmt);redraw()});
+  m.querySelectorAll("[data-rmrow]").forEach(b=>b.onclick=()=>{pull();d.rows.splice(+b.closest(".arow").dataset.i,1);redraw()});
+  m.querySelector("#asAdd").onclick=()=>{pull();const last=d.rows[d.rows.length-1];d.rows.push({g:last?.g||"",s:"",t:[],n:""});redraw()};
+  m.querySelector("#asPv").onclick=()=>{pull();previewModal("معاينة التكليف",assignSheet(d))};
+  const save=async send=>{pull();const {_src,...x}=d;const r=await act("assign.save",{assign:x},send?null:"✅ تم حفظ التكليف");if(!r)return;const id=r.put[0].v.id;
+    if(send&&!await act("assign.send",{id},"✅ حُفظ التكليف وأُرسل لجميع المعلمين"))return;ADRAFT=null;location.hash="#exw"};
+  m.querySelector("#asSave").onclick=()=>save(false);
+  m.querySelector("#asSend").onclick=()=>{if(confirm("حفظ التكليف وإرساله لجميع المعلمين؟"))save(true)};
+}
+
+/* ======================= المعلم ======================= */
+function teacherExwPage(t){
+  const A=(DB.assigns||[]).filter(a=>a.status==="sent"&&a.term===term).sort((a,b)=>(b.sentAt||0)-(a.sentAt||0)),q=myIqrar(t.id);
+  const mine=a=>a.rows.filter(r=>(r.t||[]).includes(t.id));
+  const asg=A.length?A.map(a=>{const k=myAck(a,t.id),my=mine(a);return `<article class="card xcard${k?"":" need"}"><div class="xch"><h2>${esc(a.title)}</h2>${k?`<span class="stchip st-ok">✓ أقررت بالاستلام ${esc(fmtDate(k.at))}</span>`:'<span class="stchip st-pend">⏳ بانتظار إقرارك بالاستلام</span>'}</div>
+      ${my.length?`<div class="xmine"><b>المواد المكلف بها:</b> ${my.map(r=>`<span class="tchip">${esc(r.s)} — الصف ${esc(r.g)}</span>`).join("")}</div>`:'<p class="hint">التكليف موجّه لجميع المعلمين للاطلاع والإقرار بالاستلام.</p>'}
+      <div class="da"><button class="btn sm${k?" ghost":" gold"}" data-aopen="${a.id}">${k?"👁️ عرض التكليف":"✍️ الاطلاع والإقرار بالاستلام"}</button></div></article>`}).join("")
+    :`<div class="empty sm">لا يوجد تكليف بوضع الأسئلة لهذا الفصل بعد.</div>`;
+  let iq;
+  if(q){const ap=q.appr||{};iq=`<div class="card xcard"><div class="xch"><h2>إقرار معلم المادة — ${TERM_NAMES[q.term]}</h2><span class="stchip st-ok">✓ وقّعت ${esc(fmtDate(q.at))}</span></div>
+      <p class="hint">${q.notDone?`⚠️ لم أنهِ مقرر: ${esc(q.notSubj)}`:"أنهيت تدريس كامل المقررات"} · ${[ap.vice?"اعتمده الوكيل ✓":"",ap.head?"اعتمده المدير ✓":""].filter(Boolean).join(" · ")||"بانتظار اعتماد الإدارة"}</p>
+      <div class="da"><button class="btn ghost sm" id="iqView">👁️ عرض / طباعة</button></div></div>`}
+  else{const pre=[];A.forEach(a=>mine(a).forEach(r=>{const g=r.g.startsWith("ال")?`${r.g} الابتدائي`:r.g;if(!pre.some(x=>x.s===r.s&&x.g===g))pre.push({s:r.s,g})}));
+    if(!pre.length&&t.subject)pre.push({s:t.subject.replace(/\s*\(.+\)/,""),g:""});while(pre.length<6)pre.push({s:"",g:""});
+    iq=`<form class="card iqform" id="iqForm" autocomplete="off"><h2>إقرار معلم المادة — ${TERM_NAMES[term]}</h2>
+      <p>أقر أنا المعلم / <b>${esc(t.name)}</b><br>بأنني أنهيت تدريس كامل المقررات الدراسية في الوقت المحدد:</p>
+      <table class="tbl iqed"><thead><tr><th>م</th><th>المادة</th><th>الصف</th></tr></thead><tbody>${pre.slice(0,6).map((r,i)=>`<tr><td>${i+1}</td><td><input data-iqs="${i}" value="${esc(r.s)}" placeholder="المادة"></td>
+        <td><input data-iqg="${i}" list="iqGrades" value="${esc(r.g)}" placeholder="الصف"></td></tr>`).join("")}</tbody></table>
+      <datalist id="iqGrades">${GRADES.ar.map(g=>`<option value="${g}">`).join("")}</datalist>
+      <label class="chk"><input type="checkbox" id="iqNot"> لم أنهِ تدريس كامل المقرر الدراسي لإحدى المواد</label>
+      <div id="iqNotBox" hidden><label class="vf">المادة<input id="iqNs"></label><label class="vf">الأسباب<textarea id="iqWhy" rows="3"></textarea></label></div>
+      <div class="acts"><button class="btn gold" type="submit">✍️ التوقيع وإرسال الإقرار</button><button class="btn ghost" type="button" id="iqPv">👁️ معاينة النموذج</button></div>
+      <p class="hint">بعد التوقيع لا يمكن التعديل إلا إذا أعادت الإدارة فتح الإقرار.</p></form>`}
+  return `<div class="band"><div class="wrap"><div><h1>أعمال الاختبارات</h1><p>الإقرار باستلام تكليف وضع الأسئلة، وإقرار إنهاء المنهج — ${TERM_NAMES[term]}.</p></div></div></div>
+    <div class="wrap" style="padding-top:18px"><h2 class="xsec">📋 تكليف وضع الأسئلة</h2>${asg}<h2 class="xsec">✅ إقرار إنهاء المنهج</h2>${iq}</div>`}
+function bindTeacherExw(t){
+  root.querySelectorAll("[data-aopen]").forEach(b=>b.onclick=()=>{const a=DB.assigns.find(x=>x.id===b.dataset.aopen),k=myAck(a,t.id);
+    previewModal("تكليف وضع الأسئلة",assignSheet(a,t.id),k?"":'<button class="btn gold sm" id="akSign">✍️ أقر بالاستلام والتوقيع</button>',(box,close)=>{
+      box.querySelector("#akSign")?.addEventListener("click",()=>{close();sigPad({title:"الإقرار باستلام تكليف وضع الأسئلة",saved:me().sig||"",remember:!me().sig,note:"بتوقيعك تُقر باستلام التكليف والاطلاع على الإرشادات."},async(u,rem)=>{
+        if(await act("assign.ack",{id:a.id,sig:u,remember:rem&&u!==me().sig},"✅ تم الإقرار بالاستلام")){confetti();render()}})})})});
+  document.getElementById("iqView")?.addEventListener("click",()=>previewModal("إقرار معلم المادة",`<div class="sheets">${iqrarSheet(myIqrar(t.id),t)}</div>`));
+  const f=document.getElementById("iqForm");if(!f)return;
+  const nb=f.querySelector("#iqNotBox");f.querySelector("#iqNot").onchange=e=>nb.hidden=!e.target.checked;
+  const val=()=>({term,rows:[...f.querySelectorAll("[data-iqs]")].map(i=>({s:i.value.trim(),g:f.querySelector(`[data-iqg="${i.dataset.iqs}"]`).value.trim()})).filter(r=>r.s||r.g),
+    notDone:f.querySelector("#iqNot").checked,notSubj:f.querySelector("#iqNs").value.trim(),why:f.querySelector("#iqWhy").value.trim()});
+  f.querySelector("#iqPv").onclick=()=>{const v=val();previewModal("معاينة الإقرار",`<div class="sheets">${iqrarSheet({...v,name:t.name,teacher:t.id},t)}</div>`)};
+  f.onsubmit=e=>{e.preventDefault();const v=val();
+    if(!v.rows.length&&!v.notDone){toast("أضف المواد والصفوف التي أنهيت تدريسها");return}
+    if(v.notDone&&(!v.notSubj||!v.why)){toast("اكتب المادة وأسباب عدم إنهاء المقرر");return}
+    sigPad({title:"التوقيع على إقرار معلم المادة",saved:me().sig||"",remember:!me().sig,note:"بتوقيعك تُقر بصحة ما ورد في الإقرار."},async(u,rem)=>{
+      if(await act("iqrar.save",{iqrar:v,sig:u,remember:rem&&u!==me().sig},"✅ تم توقيع الإقرار وإرساله للإدارة")){confetti();render()}})};
+}
 
 boot();
 
