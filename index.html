@@ -1266,6 +1266,21 @@ h2 .sub{display:inline;margin-inline-start:8px}
 .stats.xstats{margin:4px 0 14px!important;position:relative;z-index:0}
 .arow .at .tchip,.arow .at select{flex:0 0 auto;max-width:100%}.tchip{white-space:nowrap}
 
+/* ===== تقارير الأداء الوظيفي (PDF) ===== */
+.chipsep{display:inline-block;width:1px;height:22px;background:var(--line);margin:0 6px;vertical-align:middle}
+.pdlist{padding:6px 14px}
+.pdrow{display:grid;grid-template-columns:minmax(180px,240px) 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pdrow:last-child{border-bottom:0}
+.pdwho b{display:block}.pdwho small{color:var(--muted);font-size:12.5px}
+.pddocs{display:grid;gap:8px}
+.pddoc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface-2);border-radius:10px;padding:6px 10px}
+.pddoc .pdt{flex:1 1 200px;font-weight:600}.pddoc .pdt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.pddoc .row-actions{margin-inline-start:auto}
+.pdv{height:72vh}.pdv iframe{width:100%;height:100%;border:0;border-radius:10px;background:#525659}
+.pdack{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:0 6px}
+.pbl{max-height:46vh;overflow:auto;margin:8px 0}.pbl td small{display:block;color:var(--muted);font-size:12px}.pbl select{max-width:260px}
+@media (max-width:860px){.pdrow{grid-template-columns:1fr}.pdadd{justify-self:start}}
+
 </style>
 <script>
 /* ====== الإعداد ======
@@ -1418,6 +1433,7 @@ var CORE = (function(){
     var staffSees=function(p){return !isT&&can(u,p)};
     var anyStaffView=!isT;
     var files=db.all("file").filter(function(f){
+      if(/^perf-/.test(f.item||""))return false;
       if(schoolFile(f))return true;
       if(f.item==="img")return isT?f.teacher===tid:can(u,"tests");
       return isT?f.teacher===tid:(can(u,"teachers")||can(u,"review")||can(u,"evaluate"));
@@ -1434,6 +1450,7 @@ var CORE = (function(){
       circulars:db.all("circ"),
       visits:db.all("visit").filter(function(v){return isT?(v.teacher===tid&&v.status!=="draft"):(can(u,"visits")||can(u,"teachers")||can(u,"reports"))}),
       achv:db.all("achv"),
+      perfdocs:db.all("perfdoc").filter(function(p){return isT?p.teacher===tid:(can(u,"perform")||can(u,"teachers")||can(u,"reports"))}),
       assigns:db.all("assign").filter(function(a){return isT?a.status==="sent":can(u,"tests")}),
       acks:db.all("ack").filter(function(a){return isT?a.teacher===tid:can(u,"tests")}),
       iqrars:db.all("iqrar").filter(function(a){return isT?a.teacher===tid:can(u,"tests")}),
@@ -1451,6 +1468,7 @@ var CORE = (function(){
 
   function fileAccess(u,f){
     if(!f)throw E("الملف غير موجود.");
+    if(/^perf-/.test(f.item||""))return u.kind==="teacher"?f.teacher===u.rec.id:(can(u,"perform")||can(u,"teachers")||can(u,"reports"));
     if(f.teacher===0)return true;
     if(u.kind==="teacher")return f.teacher===u.rec.id;
     if(f.item==="img")return can(u,"tests");
@@ -1639,7 +1657,7 @@ var CORE = (function(){
         db.all("doc").filter(function(d){return d.teacher===pt.id}).forEach(function(d){db.del("doc",d.id);pdel.push({k:"doc",id:d.id})});
         db.all("perf").filter(function(p){return p.teacher===pt.id}).forEach(function(p){db.del("perf",p.id);pdel.push({k:"perf",id:p.id})});
         db.all("visit").filter(function(v){return v.teacher===pt.id}).forEach(function(v){db.del("visit",v.id);pdel.push({k:"visit",id:v.id})});
-        ["ack","iqrar"].forEach(function(kk){db.all(kk).filter(function(v){return v.teacher===pt.id}).forEach(function(v){db.del(kk,v.id);pdel.push({k:kk,id:v.id})})});
+        ["ack","iqrar","perfdoc"].forEach(function(kk){db.all(kk).filter(function(v){return v.teacher===pt.id}).forEach(function(v){db.del(kk,v.id);pdel.push({k:kk,id:v.id})})});
         db.all("session").filter(function(x){return x.kind==="teacher"&&+x.uid===pt.id}).forEach(function(x){db.del("session",x.id)});
         db.del("teacher",pt.id);rp(ctx,"teacher",pt,false);log(ctx,u,"teacher.purge",pt.name);
         return {ok:true,put:[],del:pdel,_deleteRefs:prefs};
@@ -1721,6 +1739,35 @@ var CORE = (function(){
         ia.appr=ia.appr||{};ia.appr[u.rec.id==="principal"?"head":"vice"]={name:u.rec.name,sig:u.rec.sig,at:now};db.put("iqrar",ia);log(ctx,u,"iqrar.approve",ia.id);return out([{k:"iqrar",v:ia}]);
       }
       case"iqrar.reopen":{need(u,"tests");var ir=db.get("iqrar",req.id);if(!ir)throw E("الإقرار غير موجود.");db.del("iqrar",ir.id);log(ctx,u,"iqrar.reopen",ir.id);return out([],[{k:"iqrar",id:ir.id}]);
+      }
+      /* تقارير الأداء الوظيفي: ملف PDF يرفعه المسؤول ويوقّع عليه الموظف */
+      case"perfdoc.upload":{need(u,"perform");var PU=req.perfdoc||{},pu0=db.get("teacher",+PU.teacher);if(!pu0)throw E("اختر الموظف.");
+        if(String(req.type||"")!=="application/pdf")throw E("ارفع التقرير بصيغة PDF.");if(!req.data)throw E("الملف فارغ.");
+        if(String(req.data).length>11.5e6)throw E("حجم الملف أكبر من 8 م.ب.");
+        var pm={id:ctx.uuid(),kind:"file",item:"perf-pdf",slot:"a",term:0,teacher:pu0.id,name:String(req.name||"تقرير الأداء الوظيفي.pdf").slice(0,140),type:"application/pdf",size:+req.size||0,status:"accepted",at:now};
+        pm.ref=ctx.saveBlob(pm,req.data);db.put("file",pm);
+        var pdr={id:ctx.uuid(),teacher:pu0.id,title:String(PU.title||"").trim().slice(0,160)||"تقرير الأداء الوظيفي",note:String(PU.note||"").trim().slice(0,1000),
+          file:pm.id,fname:pm.name,fsize:pm.size,status:"pending",by:u.rec.name,at:now};
+        db.put("perfdoc",pdr);log(ctx,u,"perfdoc.upload",pu0.id+" "+pdr.title);return out([{k:"perfdoc",v:pdr}]);
+      }
+      case"perfdoc.delete":{need(u,"perform");var pdd=db.get("perfdoc",req.id);if(!pdd)throw E("التقرير غير موجود.");
+        if(pdd.status==="signed"&&u.rec.role!=="owner")throw E("وقّع الموظف على التقرير؛ حذفه لمسؤول المنصة فقط.");
+        var pdl=[{k:"perfdoc",id:pdd.id}],prf=[];[pdd.file,pdd.signedFile].forEach(function(fid){var ff=fid?db.get("file",fid):null;if(ff){db.del("file",fid);if(ff.ref)prf.push(ff.ref)}});
+        db.del("perfdoc",pdd.id);log(ctx,u,"perfdoc.delete",pdd.teacher);var pdo=out([],pdl);pdo._deleteRefs=prf;return pdo;
+      }
+      case"perfdoc.seen":{teacherOnly(u);var ps0=db.get("perfdoc",req.id);if(!ps0||ps0.teacher!==u.rec.id)throw E("التقرير غير موجود.");
+        if(!ps0.seenAt){ps0.seenAt=now;db.put("perfdoc",ps0)}return out([{k:"perfdoc",v:ps0}]);
+      }
+      case"perfdoc.sign":{teacherOnly(u);var psg=db.get("perfdoc",req.id);if(!psg||psg.teacher!==u.rec.id)throw E("التقرير غير موجود.");
+        if(psg.status==="signed")throw E("وقّعت على هذا التقرير مسبقًا.");if(!req.ack)throw E("أقر بالاطلاع على التقرير أولًا.");
+        var psig=String(req.sig||"");if(!/^data:image\/png;base64,/.test(psig)||psig.length>90000)throw E("ارسم توقيعك أولًا.");
+        var pput=[];
+        if(req.data){if(String(req.data).length>11.5e6)throw E("حجم النسخة الموقّعة أكبر من 8 م.ب.");
+          var sm={id:ctx.uuid(),kind:"file",item:"perf-signed",slot:"a",term:0,teacher:u.rec.id,name:psg.title.slice(0,110)+" - موقّع.pdf",type:"application/pdf",size:+req.size||0,status:"accepted",at:now};
+          sm.ref=ctx.saveBlob(sm,req.data);db.put("file",sm);psg.signedFile=sm.id}
+        psg.status="signed";psg.sig=psig;psg.signedAt=now;psg.signedName=u.rec.name;if(!psg.seenAt)psg.seenAt=now;db.put("perfdoc",psg);pput.push({k:"perfdoc",v:psg});
+        if(req.remember){u.rec.sig=psig;db.put("teacher",u.rec);pput.push({k:"teacher",v:pub(u.rec)})}
+        log(ctx,u,"perfdoc.sign",psg.id);return out(pput);
       }
       /* منجزاتنا */
       case"achv.save":{need(u,"school");var A=req.achv||{};if(!String(A.title||"").trim())throw E("اكتب عنوان الإنجاز.");
@@ -1841,7 +1888,7 @@ const subjColor=s=>{const base=s.replace(/ \(.+\)/,"");const keys=[...new Set(DB
 const REMOTE=!!(window.CONFIG&&CONFIG.API_URL);
 const TOKEN_KEY="shorouq-token";
 let TOKEN=null;try{TOKEN=localStorage.getItem(TOKEN_KEY)}catch(e){}
-const emptyDB=()=>({me:null,teachers:[],staff:[],files:[],docs:[],evals:[],perfs:[],circulars:[],ulinks:[],visits:[],achv:[],assigns:[],acks:[],iqrars:[],social:{},school:{vision:{text:""},mission:{text:""},charter:{text:""}},settings:{active:1,open:{"1":true,"2":false},deadline:{}},meta:{}});
+const emptyDB=()=>({me:null,teachers:[],staff:[],files:[],docs:[],evals:[],perfs:[],circulars:[],ulinks:[],visits:[],achv:[],assigns:[],acks:[],iqrars:[],perfdocs:[],social:{},school:{vision:{text:""},mission:{text:""},charter:{text:""}},settings:{active:1,open:{"1":true,"2":false},deadline:{}},meta:{}});
 let DB=emptyDB(),SESSION=null,term=1,LAST_SYNC=0;
 
 /* demo storage: same backend logic (CORE) running in the browser */
@@ -1860,7 +1907,7 @@ async function localCall(req){
   LocalDB.load();
   if(!LocalDB.data.seeded){CORE.seed({db:LocalDB,now:()=>Date.now(),uuid:uid2});LocalDB.data.seeded=1;LocalDB.flush()}
   let pre=null;
-  if(req.action==="upload"&&req.data){pre="b"+uid2();await IDB.put(pre,{type:req.type,b64:req.data})}
+  if(/^(upload|perfdoc\.upload|perfdoc\.sign)$/.test(req.action)&&req.data){pre="b"+uid2();await IDB.put(pre,{type:req.type,b64:req.data})}
   const ctx={db:LocalDB,now:()=>Date.now(),uuid:uid2,saveBlob:()=>pre,log:()=>{},sheetUrl:""};
   let res;
   try{res=CORE.handle(JSON.parse(JSON.stringify(req)),ctx)}
@@ -1876,7 +1923,7 @@ async function remoteCall(req){
   if(!r.ok)throw new Error("http "+r.status);return await r.json();
 }
 function uid2(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}
-const KMAP={teacher:"teachers",staff:"staff",file:"files",doc:"docs",eval:"evals",circ:"circulars",perf:"perfs",ulink:"ulinks",visit:"visits",achv:"achv",assign:"assigns",ack:"acks",iqrar:"iqrars"};
+const KMAP={teacher:"teachers",staff:"staff",file:"files",doc:"docs",eval:"evals",circ:"circulars",perf:"perfs",ulink:"ulinks",visit:"visits",achv:"achv",assign:"assigns",ack:"acks",iqrar:"iqrars",perfdoc:"perfdocs"};
 function applyPatch(r){
   (r.put||[]).forEach(({k,v})=>{
     if(k==="school"){DB.school=v;return}if(k==="settings"){DB.settings=v;return}if(k==="social"){DB.social=v;return}
@@ -1887,7 +1934,7 @@ function applyPatch(r){
   (r.del||[]).forEach(({k,id})=>{const arr=DB[KMAP[k]];if(!arr)return;const i=arr.findIndex(x=>String(x.id)===String(id));if(i>=0)arr.splice(i,1)});
 }
 function setSnapshot(r){
-  DB={me:r.me,teachers:r.teachers||[],staff:r.staff||[],files:r.files||[],docs:r.docs||[],evals:r.evals||[],perfs:r.perfs||[],circulars:r.circulars||[],ulinks:r.ulinks||[],visits:r.visits||[],achv:r.achv||[],assigns:r.assigns||[],acks:r.acks||[],iqrars:r.iqrars||[],social:r.social||{},school:r.school,settings:r.settings,meta:r.meta||{}};
+  DB={me:r.me,teachers:r.teachers||[],staff:r.staff||[],files:r.files||[],docs:r.docs||[],evals:r.evals||[],perfs:r.perfs||[],circulars:r.circulars||[],ulinks:r.ulinks||[],visits:r.visits||[],achv:r.achv||[],assigns:r.assigns||[],acks:r.acks||[],iqrars:r.iqrars||[],perfdocs:r.perfdocs||[],social:r.social||{},school:r.school,settings:r.settings,meta:r.meta||{}};
   SESSION={type:r.me.kind==="teacher"?"teacher":"admin",user:r.me.user};LAST_SYNC=Date.now();
   if(!setSnapshot.done){term=+DB.settings.active||1;setSnapshot.done=true}
 }
@@ -2239,7 +2286,7 @@ function shell(inner){
   const ur=isA?0:unreadCount(acc);
   const av=acc.photo?`<img src="${acc.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc((acc.name||"؟")[0]);
   const home=isA?"#"+(adminPages()[0]?.[0]||""):"#my";
-  const pend=isA?(can("approve")?pendingCount():0)+(can("review")?pendingReview():0):ur+visitsToSign()+exwPending();
+  const pend=isA?(can("approve")?pendingCount():0)+(can("review")?pendingReview():0):ur+visitsToSign()+exwPending()+perfToSign();
   root.innerHTML=`<aside class="side" id="side" aria-label="القائمة الرئيسية">
     <a class="sb-brand" href="${home}"><span class="logo"><img src="${LOGO}" alt=""></span><span><b>بوابة إنجاز منسوبي المدرسة</b><small>ابتدائية شروق المعرفة النموذجية</small></span></a>
     <div class="sb-user"><span class="av">${av}</span><span class="nm">${esc(isA?acc.name:"أ. "+acc.name)}<small>${esc(isA?(acc.title||""):(acc.subject||""))}</small></span></div>
@@ -3103,7 +3150,7 @@ function notifs(t){const out=[];
     title:(d.status==="approved"?"اعتُمد الاختبار: ":"أُعيد للتعديل: ")+d.title,sub:d.review.note||"",href:"#doc-"+d.id}));
   DB.files.filter(f=>f.teacher===t.id&&f.review?.at&&f.status==="rejected").forEach(f=>{const it=itemOf(t.id,f.item);out.push({at:f.review.at,icon:"✗",title:`رُفض شاهد: ${f.name}`,sub:`${it?it.title+" — ":""}${f.review.note||""}`,href:"#my"})});
   DB.evals.filter(e=>e.teacher===t.id&&e.status==="approved"&&e.approvedAt).forEach(e=>out.push({at:e.approvedAt,icon:"🏅",title:`اعتُمد تقرير إنجازك — ${TERM_NAMES[e.term]}`,sub:`الدرجة ${fmtNum(totalScore(e))}/100`,href:"#report"}));
-  (DB.perfs||[]).filter(p=>p.teacher===t.id).forEach(p=>out.push({at:p.at,icon:"📋",title:"تقرير أداء وظيفي جديد",sub:`${pfTotal(p.scores).toFixed(2)} / 5 · ${pfGrade(pfTotal(p.scores))}`,href:"#perfs"}));
+  (DB.perfdocs||[]).filter(p=>p.teacher===t.id).forEach(p=>out.push({at:p.at,icon:"📋",title:p.status==="signed"?"تقرير الأداء الوظيفي (موقّع)":"تقرير أداء وظيفي بانتظار اطلاعك وتوقيعك",sub:p.title,href:"#perfs"}));
   return out.sort((a,b)=>b.at-a.at).slice(0,30)}
 const unreadCount=t=>notifs(t).filter(n=>n.at>(t.notifSeen||0)).length;
 function openBell(t,btn){
@@ -3683,7 +3730,7 @@ function render(){
     else if(h==="tables"){shell(circularsPage("tables"));bindCirculars("tables")}
     else if(h==="links"){shell(linksPage());bindLinks()}
     else if(h==="report"){shell(reportPage(acc,false));bindReport(acc,false)}
-    else if(h==="perfs"){shell(teacherPerfPage(acc));bindTeacherPerf(acc)}
+    else if(h==="perfs"){shell(perfDocsTeacher(acc));bindPerfDocsTeacher(acc)}
     else{if(h!=="my")history.replaceState(null,"","#my");shell(teacherPage(acc,false));bindTeacher(acc,false);addVisitsSection(acc,false)}
   }else{
     setProf(null);
@@ -3706,7 +3753,7 @@ function render(){
     else if(rt){setProf(rt);shell(reportPage(rt,true));bindReport(rt,true)}
     else if(ok.includes(h)){
       const P={teachers:[()=>{LISTK="t";return adminTeachers()},bindTeachers],staff:[()=>{LISTK="a";return adminTeachers()},bindTeachers],visits:[visitsPage,bindVisits],exw:[exwAdminPage,bindExwAdmin],achv:[achvPage,bindAchv],social:[socialPage,bindSocial],dashboard:[adminDash,bindTermSeg],review:[reviewPage,bindReview],evaluation:[evaluationPage,bindEvaluation],
-        tests:[()=>docsPage(null,true),()=>bindDocs(null,true)],circulars:[()=>circularsPage("circ"),()=>bindCirculars("circ")],tables:[()=>circularsPage("tables"),()=>bindCirculars("tables")],links:[linksPage,bindLinks],settings:[settingsPage,bindSettings],perf:[perfListPage,bindPerfList],accounts:[adminAccounts,bindAccounts]}[h];
+        tests:[()=>docsPage(null,true),()=>bindDocs(null,true)],circulars:[()=>circularsPage("circ"),()=>bindCirculars("circ")],tables:[()=>circularsPage("tables"),()=>bindCirculars("tables")],links:[linksPage,bindLinks],settings:[settingsPage,bindSettings],perf:[perfDocsAdmin,bindPerfDocsAdmin],accounts:[adminAccounts,bindAccounts]}[h];
       shell(P[0]());P[1]();
     }
     else if(ok.length){history.replaceState(null,"","#"+ok[0]);render();return}
@@ -3777,7 +3824,7 @@ function sideNav(){
   if(isA){const badge={tests:can("approve")?pendingCount():0,review:can("review")?pendingReview():0,visits:(DB.visits||[]).filter(v=>v.status==="draft").length};
     const G={};adminPages().forEach(([k,l,,g])=>{(G[g]=G[g]||[]).push([k,l,badge[k]||0])});groups=Object.entries(G)}
   else{const A=isAdm(acc);
-    groups=[["حقيبتي",[["my","حقيبتي",0],["report",A?"تقرير الإنجاز":"تقرير إنجاز المعلم",0],...(A?[]:[["perfs","تقارير الأداء الوظيفي",0,(DB.perfs||[]).length],["builder","الاختبارات وأوراق العمل",0],["visits","الزيارات الصفية",visitsToSign()],["exw","أعمال الاختبارات",exwPending()]])]],
+    groups=[["حقيبتي",[["my","حقيبتي",0],["report",A?"تقرير الإنجاز":"تقرير إنجاز المعلم",0],["perfs","تقارير الأداء الوظيفي",perfToSign()],...(A?[]:[["builder","الاختبارات وأوراق العمل",0],["visits","الزيارات الصفية",visitsToSign()],["exw","أعمال الاختبارات",exwPending()]])]],
       ["المدرسة",[["achv","منجزاتنا",0],["circulars","لوائح العمل والتعاميم",0,newCount(acc,"circ")],["tables","الجداول وقوائم الفصول",0,newCount(acc,"tables")],["links","روابط تهمك",0,(DB.ulinks||[]).length]]]]}
   return groups.map(([g,its])=>`<div class="sb-g"><div class="sb-gt">${g}</div>${its.map(([k,l,b,soft])=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}><span class="ni">${NAVI[k]||"•"}</span><span class="nl">${l}</span>${b?`<span class="badge">${b}</span>`:soft?`<span class="badge soft">${soft}</span>`:""}</a>`).join("")}</div>`).join("");
 }
@@ -4396,6 +4443,145 @@ function bindTeacherExw(t){
     sigPad({title:"التوقيع على إقرار معلم المادة",saved:me().sig||"",remember:!me().sig,note:"بتوقيعك تُقر بصحة ما ورد في الإقرار."},async(u,rem)=>{
       if(await act("iqrar.save",{iqrar:v,sig:u,remember:rem&&u!==me().sig},"✅ تم توقيع الإقرار وإرساله للإدارة")){confetti();render()}})};
 }
+
+/* =====================================================================
+   تقارير الأداء الوظيفي — PDF يرفعه المسؤول، ويطّلع عليه الموظف ويوقّعه
+   ===================================================================== */
+const PDFLIB_URL="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
+const PD_MAX=8*1048576;
+const perfDocsOf=tid=>(DB.perfdocs||[]).filter(p=>p.teacher===tid).sort((a,b)=>b.at-a.at);
+function perfToSign(){if(SESSION?.type!=="teacher")return 0;const t=me();return t?(DB.perfdocs||[]).filter(p=>p.teacher===t.id&&p.status!=="signed").length:0}
+const pdChip=p=>p.status==="signed"?`<span class="stchip st-ok">✓ موقّع ${esc(fmtDate(p.signedAt))}</span>`:p.seenAt?'<span class="stchip st-pend">👁️ اطّلع ولم يوقّع</span>':'<span class="stchip st-draft">⏳ بانتظار الاطلاع والتوقيع</span>';
+const pdDefTitle=()=>`تقرير الأداء الوظيفي — العام الدراسي ${hYear()}`;
+const empKind=t=>isAdm(t)?"إداري":"معلم";
+
+/* عرض ملف PDF (الأصل أو الموقّع) */
+async function pdView(fileId,title,extra="",onMount){let url;try{toast("⏳ جارٍ فتح الملف…");url=await fileURL(fileId)}catch(e){toast("⚠️ "+e.message);return}
+  document.getElementById("toast")?.classList.remove("show");
+  modal(`<div class="vh"><h2>${esc(title)}</h2><div class="row-actions">${extra}<a class="btn ghost sm" href="${url}" download="${esc(title)}.pdf">تنزيل</a><a class="btn ghost sm" href="${url}" target="_blank" rel="noopener">فتح في نافذة جديدة</a><button class="btn ghost sm" data-close>إغلاق</button></div></div>
+    <div class="viewer pdv"><iframe src="${url}#view=FitH" title="${esc(title)}"></iframe></div>`,(box,close)=>onMount&&onMount(box,close,url),{wide:true})}
+
+/* ======================= المسؤول ======================= */
+let PDF_F={k:"all",st:"all",q:""};
+function perfDocsAdmin(){
+  const P=DB.perfdocs||[],sig=P.filter(p=>p.status==="signed").length,w=can("perform");
+  return `<div class="band"><div class="wrap"><div><h1>تقارير الأداء الوظيفي</h1><p>ارفع تقرير الأداء (PDF) لكل معلم وإداري؛ يصله تنبيه ليطّلع عليه ويوقّع، ويظهر هنا موقّعًا.</p></div>
+    ${w?`<div class="row-actions"><button class="btn gold" id="pdBulk">⬆️ رفع جماعي</button></div>`:""}</div></div>
+  <div class="wrap">
+    <div class="stats"><div class="stat" style="--c:var(--g1)"><div class="n">${P.length}</div><div class="l">تقريرًا مرفوعًا</div></div>
+      <div class="stat" style="--c:var(--g3)"><div class="n">${P.length-sig}</div><div class="l">بانتظار التوقيع</div></div>
+      <div class="stat" style="--c:var(--g2)"><div class="n">${sig}</div><div class="l">تقريرًا موقّعًا</div></div>
+      <div class="stat" style="--c:var(--g4)"><div class="n">${DB.teachers.filter(t=>!perfDocsOf(t.id).length).length}</div><div class="l">موظفًا بلا تقرير</div></div></div>
+    <div class="finder"><div class="inp">${I.search}<input id="pdQ" type="search" placeholder="ابحث بالاسم…" value="${esc(PDF_F.q)}" aria-label="البحث بالاسم"></div></div>
+    <div class="chips" role="group">${[["all","الكل"],["t","المعلمون"],["a","الإداريون"]].map(([k,l])=>`<button class="chip" data-pdk="${k}" aria-pressed="${PDF_F.k===k}">${l}</button>`).join("")}
+      <span class="chipsep"></span>${[["all","كل الحالات"],["pending","بانتظار التوقيع"],["signed","موقّع"],["none","بلا تقرير"]].map(([k,l])=>`<button class="chip" data-pds="${k}" aria-pressed="${PDF_F.st===k}">${l}</button>`).join("")}</div>
+    <div class="card pdlist" id="pdList"></div>
+  </div>`}
+function drawPdList(){const el=document.getElementById("pdList");if(!el)return;const nq=norm(PDF_F.q),w=can("perform");
+  const L=DB.teachers.filter(t=>(PDF_F.k==="all"||(PDF_F.k==="a")===isAdm(t))&&(!nq||norm(t.name).includes(nq))).filter(t=>{const ps=perfDocsOf(t.id);
+    return PDF_F.st==="all"||(PDF_F.st==="none"?!ps.length:PDF_F.st==="signed"?ps.length&&ps.every(p=>p.status==="signed"):ps.some(p=>p.status!=="signed"))});
+  el.innerHTML=L.length?L.map(t=>{const ps=perfDocsOf(t.id);return `<div class="pdrow"><div class="pdwho"><b>${esc(t.name)}</b><small>${empKind(t)} · ${esc(t.subject||"")}</small></div>
+    <div class="pddocs">${ps.length?ps.map(p=>`<div class="pddoc"><span class="pdt">📄 ${esc(p.title)}<small>رُفع ${esc(fmtDate(p.at))}</small></span>${pdChip(p)}
+        ${p.status==="signed"&&p.sig?`<img class="xsig" src="${p.sig}" alt="توقيع">`:""}
+        <span class="row-actions">${p.signedFile?`<button class="btn sm" data-pdv="${p.id}" data-w="s">✍️ النسخة الموقّعة</button>`:""}<button class="btn ghost sm" data-pdv="${p.id}" data-w="o">👁️ الأصل</button>${w&&(p.status!=="signed"||isOwner())?`<button class="btn danger sm" data-pdd="${p.id}" aria-label="حذف">🗑</button>`:""}</span></div>`).join("")
+      :'<span class="hint">لا يوجد تقرير بعد.</span>'}</div>
+    ${w?`<button class="btn ghost sm pdadd" data-pdup="${t.id}">＋ رفع تقرير</button>`:""}</div>`}).join(""):'<div class="empty">لا توجد نتائج.</div>';
+  el.querySelectorAll("[data-pdup]").forEach(b=>b.onclick=()=>pdUploadDialog(+b.dataset.pdup));
+  el.querySelectorAll("[data-pdv]").forEach(b=>b.onclick=()=>{const p=DB.perfdocs.find(x=>x.id===b.dataset.pdv);if(!p)return;const s=b.dataset.w==="s";pdView(s?p.signedFile:p.file,`${p.title} — ${tById(p.teacher)?.name||""}${s?" (موقّع)":""}`)});
+  el.querySelectorAll("[data-pdd]").forEach(b=>b.onclick=async()=>{const p=DB.perfdocs.find(x=>x.id===b.dataset.pdd);if(!p||!confirm(`حذف «${p.title}» الخاص بـ ${tById(p.teacher)?.name||""}؟`))return;if(await act("perfdoc.delete",{id:p.id},"تم حذف التقرير"))render()})}
+function bindPerfDocsAdmin(){drawPdList();
+  const q=document.getElementById("pdQ");q.oninput=()=>{PDF_F.q=q.value;drawPdList()};
+  root.querySelectorAll("[data-pdk]").forEach(b=>b.onclick=()=>{PDF_F.k=b.dataset.pdk;render()});
+  root.querySelectorAll("[data-pds]").forEach(b=>b.onclick=()=>{PDF_F.st=b.dataset.pds;render()});
+  document.getElementById("pdBulk")?.addEventListener("click",pdBulkDialog)}
+
+async function pdSend(tid,file,title,note){if(file.type!=="application/pdf"&&!/\.pdf$/i.test(file.name))throw new Error(`«${file.name}» ليس ملف PDF.`);
+  if(file.size>PD_MAX)throw new Error(`«${file.name}» أكبر من 8 م.ب.`);
+  return api("perfdoc.upload",{perfdoc:{teacher:tid,title,note},name:file.name,type:"application/pdf",size:file.size,data:await blobToB64(file)})}
+function pdUploadDialog(tid){const t=tById(tid);if(!t)return;
+  modal(`<h2>رفع تقرير أداء — ${esc(t.name)}</h2><div class="vgrid one">
+    <label class="vf">عنوان التقرير<input id="pdT" value="${esc(pdDefTitle())}"></label>
+    <label class="vf">ملاحظة للموظف (اختياري)<textarea id="pdN" rows="2"></textarea></label>
+    <div class="vf">ملف التقرير (PDF حتى 8 م.ب)<label class="up">${I.up}<span id="pdFL">اختر ملف PDF</span><input type="file" accept="application/pdf,.pdf" id="pdF"></label></div></div>
+    <div class="acts"><button class="btn" id="pdS">رفع وإرسال للموظف</button><button class="btn ghost" data-close>إلغاء</button></div>`,(box,close)=>{
+    const f=box.querySelector("#pdF");f.onchange=()=>{box.querySelector("#pdFL").textContent=f.files[0]?`${f.files[0].name} (${fmtSize(f.files[0].size)})`:"اختر ملف PDF"};
+    box.querySelector("#pdS").onclick=async e=>{const file=f.files[0];if(!file){toast("اختر ملف التقرير");return}const b=e.currentTarget;b.disabled=true;b.textContent="⏳ جارٍ الرفع…";
+      try{await pdSend(tid,file,box.querySelector("#pdT").value.trim(),box.querySelector("#pdN").value.trim());toast(`✅ أُرسل التقرير إلى ${t.name}`);close();render()}
+      catch(err){toast("⚠️ "+err.message);b.disabled=false;b.textContent="رفع وإرسال للموظف"}}})}
+/* رفع جماعي: يطابق اسم الملف (أو الرقم الوظيفي) مع الموظف تلقائيًا */
+function pdMatch(fname){const base=fname.replace(/\.pdf$/i,""),num=(base.match(/\d{5,}/)||[])[0];if(num){const t=tById(+num);if(t)return t.id}
+  const flat=s=>norm(s).replace(/\s+/g,""),words=norm(base.replace(/[_\-–.()]+/g," ")).split(" ").filter(w=>w.length>1&&!/^(تقرير|الاداء|اداء|الوظيفي|وظيفي|pdf|\d+)$/.test(w));if(!words.length)return null;
+  let best=null,bs=0;DB.teachers.forEach(t=>{const tn=flat(t.name);let sc=0;words.forEach(w=>{if(tn.includes(w))sc++});if(norm(t.name).startsWith(words[0]))sc+=.5;if(sc>bs){bs=sc;best=t}else if(sc===bs)best=bs>=2?null:best});
+  return best&&bs>=2?best.id:null}
+function pdBulkDialog(){let rows=[];const T=[...DB.teachers].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  modal(`<h2>⬆️ رفع جماعي لتقارير الأداء</h2><p class="hint" style="margin-top:0">اختر ملفات PDF دفعة واحدة. يُطابَق كل ملف مع الموظف من اسم الملف (الاسم أو الرقم الوظيفي)، وراجع المطابقة قبل الإرسال.</p>
+    <label class="vf">عنوان التقارير<input id="pbT" value="${esc(pdDefTitle())}"></label>
+    <label class="up" style="margin:8px 0">${I.up}<span>اختر ملفات PDF</span><input type="file" accept="application/pdf,.pdf" multiple id="pbF"></label>
+    <div id="pbL" class="pbl"></div>
+    <div class="acts"><button class="btn" id="pbS" disabled>إرسال التقارير</button><button class="btn ghost" data-close>إغلاق</button></div>`,(box,close)=>{
+    const L=box.querySelector("#pbL"),S=box.querySelector("#pbS");
+    const draw=()=>{L.innerHTML=rows.length?`<table class="tbl"><thead><tr><th>الملف</th><th>الموظف</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>📄 ${esc(r.f.name)}<small>${fmtSize(r.f.size)}</small></td>
+        <td><select data-pbi="${i}" ${r.st?"disabled":""}><option value="">— اختر الموظف —</option>${T.map(t=>`<option value="${t.id}" ${t.id===r.t?"selected":""}>${esc(t.name)}</option>`).join("")}</select></td>
+        <td>${r.st==="ok"?'<span class="stchip st-ok">✓ أُرسل</span>':r.st==="err"?`<span class="stchip st-draft" title="${esc(r.err)}">⚠️ ${esc(r.err)}</span>`:r.st==="up"?"⏳":r.t?'<span class="stchip st-pend">جاهز</span>':'<span class="stchip st-draft">بلا موظف</span>'}</td></tr>`).join("")}</tbody></table>`:"";
+      L.querySelectorAll("[data-pbi]").forEach(s=>s.onchange=()=>{rows[+s.dataset.pbi].t=+s.value||null;draw()});
+      S.disabled=!rows.some(r=>r.t&&!r.st)};
+    box.querySelector("#pbF").onchange=e=>{rows=rows.concat([...e.target.files].map(f=>({f,t:pdMatch(f.name),st:""})));e.target.value="";draw()};
+    S.onclick=async()=>{S.disabled=true;const title=box.querySelector("#pbT").value.trim();let n=0;
+      for(const r of rows){if(!r.t||r.st)continue;r.st="up";draw();try{await pdSend(r.t,r.f,title,"");r.st="ok";n++}catch(err){r.st="err";r.err=err.message}draw()}
+      toast(`✅ أُرسل ${n} تقريرًا`);render()}},{wide:true})}
+
+/* ======================= الموظف ======================= */
+function perfDocsTeacher(t){const ps=perfDocsOf(t.id);
+  return `<div class="band"><div class="wrap"><div><h1>تقارير الأداء الوظيفي</h1><p>اطّلع على تقرير أدائك ثم وقّع عليه بالإقرار بالاطلاع. تُحفظ نسخة موقّعة في ملفك.</p></div></div></div>
+  <div class="wrap" style="padding-top:22px">${ps.length?ps.map(p=>`<article class="card xcard${p.status!=="signed"?" need":""}"><div class="xch"><h2>📄 ${esc(p.title)}</h2>${p.status==="signed"?`<span class="stchip st-ok">✓ وقّعت ${esc(fmtDate(p.signedAt))}</span>`:'<span class="stchip st-pend">⏳ بانتظار اطلاعك وتوقيعك</span>'}</div>
+      <p class="hint">أرسله: ${esc(p.by||"")} · ${esc(fmtDate(p.at))}${p.note?`<br>📝 ${esc(p.note)}`:""}</p>
+      <div class="da">${p.status==="signed"?`${p.signedFile?`<button class="btn sm" data-pdo="${p.id}" data-w="s">✍️ النسخة الموقّعة</button>`:""}<button class="btn ghost sm" data-pdo="${p.id}" data-w="o">👁️ التقرير</button>`
+        :`<button class="btn gold sm" data-pdo="${p.id}" data-w="sign">📄 الاطلاع والتوقيع</button>`}</div></article>`).join("")
+    :`<div class="empty"><div style="font-size:42px">📋</div>لا توجد تقارير أداء مرسلة إليك بعد.</div>`}</div>`}
+function bindPerfDocsTeacher(t){root.querySelectorAll("[data-pdo]").forEach(b=>b.onclick=()=>{const p=DB.perfdocs.find(x=>x.id===b.dataset.pdo);if(!p)return;
+  if(b.dataset.w==="s")return pdView(p.signedFile,p.title+" (موقّع)");if(b.dataset.w==="o")return pdView(p.file,p.title);
+  if(!p.seenAt)api("perfdoc.seen",{id:p.id},{quiet:true}).catch(()=>{});
+  pdView(p.file,p.title,`<label class="chk pdack"><input type="checkbox" id="pdAck"> أقر بأنني اطّلعت على التقرير</label><button class="btn gold sm" id="pdSign" disabled>✍️ التوقيع</button>`,(box,close,url)=>{
+    const ck=box.querySelector("#pdAck"),sb=box.querySelector("#pdSign");ck.onchange=()=>sb.disabled=!ck.checked;
+    sb.onclick=()=>{close();sigPad({title:"التوقيع على تقرير الأداء الوظيفي",saved:me().sig||"",remember:!me().sig,note:"بتوقيعك تُقر بالاطلاع على تقرير أدائك الوظيفي. يُضاف توقيعك إلى الملف وتُحفظ نسخة موقّعة."},(u,rem)=>pdSign(p,t,u,rem&&u!==me().sig,url))}})})}
+async function pdSign(p,t,sig,remember,url){setBusy(1);toast("⏳ جارٍ إضافة توقيعك إلى الملف…");let data=null,size=0;
+  try{const src=new Uint8Array(await (await fetch(url)).arrayBuffer());const out=await stampPdf(src,p,t,sig,Date.now());const blob=new Blob([out],{type:"application/pdf"});
+    if(blob.size<=PD_MAX){data=await blobToB64(blob);size=blob.size}}catch(e){console.warn("stamp failed",e)}
+  try{const r=await api("perfdoc.sign",{id:p.id,ack:true,sig,remember,data,size});if(r){toast(data?"✅ تم التوقيع وحُفظت نسخة موقّعة":"✅ تم التوقيع والإقرار بالاطلاع");confetti();render()}}
+  catch(e){toast("⚠️ "+e.message)}finally{setBusy(-1)}}
+
+/* ---------- ختم التوقيع داخل ملف PDF ---------- */
+const loadImgEl=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const cBytes=(c,type="image/png",q)=>new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(x=>r(new Uint8Array(x))),type,q));
+const CF='"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif';
+async function stampPdf(bytes,p,t,sig,ts){await loadScript(PDFLIB_URL);const {PDFDocument}=window.PDFLib;
+  const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});const sImg=await loadImgEl(sig);
+  try{await document.fonts.load('700 20px "Noto Sans Arabic"')}catch(e){}
+  /* ختم صغير أسفل كل صفحة */
+  const c=document.createElement("canvas");c.width=720;c.height=180;const x=c.getContext("2d");
+  x.fillStyle="rgba(255,255,255,.94)";x.strokeStyle="#3A4D14";x.lineWidth=4;x.beginPath();x.roundRect?x.roundRect(4,4,712,172,18):x.rect(4,4,712,172);x.fill();x.stroke();
+  const k=Math.min(260/sImg.width,130/sImg.height);x.drawImage(sImg,24,(180-sImg.height*k)/2,sImg.width*k,sImg.height*k);
+  x.direction="rtl";x.textAlign="right";x.fillStyle="#1F2A0A";x.font=`700 30px ${CF}`;x.fillText("اطّلع ووقّع إلكترونيًا",696,52);
+  x.font=`600 30px ${CF}`;x.fillText(p.signedName||t.name,696,100);x.font=`26px ${CF}`;x.fillStyle="#444";x.fillText(`${hijri(ts)} — ${fmtDate(ts)}`,696,148);
+  const stamp=await doc.embedPng(await cBytes(c));
+  doc.getPages().forEach(pg=>{const {width}=pg.getSize(),w=Math.min(170,width*.3),h=w*180/720;pg.drawImage(stamp,{x:16,y:12,width:w,height:h})});
+  /* صفحة إقرار بالاطلاع في آخر الملف */
+  const W=1240,H=1754,a=document.createElement("canvas");a.width=W;a.height=H;const y=a.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);
+  y.strokeStyle="#111";y.lineWidth=3;y.strokeRect(60,60,W-120,H-120);
+  try{const moe=await loadImgEl(MOE_LOGO),lg=await loadImgEl(LOGO);y.drawImage(moe,W/2-90,100,180,180*moe.height/moe.width);y.drawImage(lg,130,110,150,150*lg.height/lg.width)}catch(e){}
+  y.direction="rtl";y.textAlign="right";y.fillStyle="#111";y.font=`700 28px ${CF}`;
+  ["المملكة العربية السعودية","وزارة التعليم","الإدارة العامة للتعليم بمنطقة الرياض","ابتدائية شروق المعرفة النموذجية"].forEach((l,i)=>y.fillText(l,W-120,140+i*42));
+  y.fillRect(110,320,W-220,3);y.textAlign="center";y.font=`700 50px ${CF}`;y.fillText("إقرار بالاطلاع على تقرير الأداء الوظيفي",W/2,420);
+  y.textAlign="right";const R=W-140;let yy=520;const line=(lab,val)=>{y.font=`700 34px ${CF}`;y.fillStyle="#3A4D14";y.fillText(lab,R,yy);const lw=y.measureText(lab).width;y.font=`34px ${CF}`;y.fillStyle="#111";y.fillText(val,R-lw-14,yy);yy+=68};
+  line("الاسم:",p.signedName||t.name);line("العمل:",`${empKind(t)}${t.subject?" — "+t.subject:""}`);line("التقرير:",p.title);line("تاريخ الإرسال:",`${hijri(p.at)} — ${fmtDate(p.at)}`);
+  yy+=30;y.font=`36px ${CF}`;const txt=`أقر أنا / ${p.signedName||t.name} بأنني اطّلعت على تقرير الأداء الوظيفي الخاص بي المرفق في الصفحات السابقة.`;
+  let ln="";txt.split(" ").forEach(w=>{const tr=ln?ln+" "+w:w;if(y.measureText(tr).width>W-300){y.fillText(ln,R,yy);yy+=62;ln=w}else ln=tr});if(ln){y.fillText(ln,R,yy);yy+=62}
+  yy+=60;y.font=`700 34px ${CF}`;y.fillStyle="#3A4D14";y.fillText("التوقيع:",R,yy);y.fillText("التاريخ:",W/2-40,yy);
+  y.font=`34px ${CF}`;y.fillStyle="#111";y.fillText(hijri(ts),W/2-190,yy);y.fillText(fmtDate(ts),W/2-190,yy+50);
+  const k2=Math.min(380/sImg.width,190/sImg.height);y.drawImage(sImg,R-180-sImg.width*k2,yy-60,sImg.width*k2,sImg.height*k2);
+  y.textAlign="center";y.font=`24px ${CF}`;y.fillStyle="#666";y.fillText("وُقّع إلكترونيًا عبر بوابة إنجاز منسوبي المدرسة — ابتدائية شروق المعرفة النموذجية",W/2,H-110);
+  const ack=await doc.embedJpg(await cBytes(a,"image/jpeg",.9));const np=doc.addPage([595.28,841.89]);np.drawImage(ack,{x:0,y:0,width:595.28,height:841.89});
+  return await doc.save()}
 
 boot();
 
